@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 165"><g fill="#18181b" stroke="#ebe7e1" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 165"><g fill="#0f2443" stroke="#d4e4ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M22 44h30v78H22z"/><path d="M52 48h52v70H52z"/><rect x="104" y="58" width="12" height="50" rx="2"/></g>
-<g fill="none" stroke="#ebe7e1" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M62 48v70M70 48v70M78 48v70M86 48v70"/></g><path d="M22 44h30" stroke="#a32020" stroke-width="3"/></svg>
+<g fill="none" stroke="#d4e4ff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M62 48v70M70 48v70M78 48v70M86 48v70"/></g><path d="M22 44h30" stroke="#7cc4ff" stroke-width="3"/><g fill="none" stroke="#7cc4ff" stroke-opacity=".55" stroke-width="1">
+<path d="M6 82H144M75 8V157" stroke-dasharray="10 4 2 4"/>
+<path d="M15 158H135M15 153v6M135 153v6"/></g>
+<text x="144" y="15" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" fill="#7cc4ff" fill-opacity=".85">L-02</text>
+</svg>

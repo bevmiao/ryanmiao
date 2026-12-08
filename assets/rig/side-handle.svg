@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 180"><g fill="#18181b" stroke="#ebe7e1" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 180"><g fill="#0f2443" stroke="#d4e4ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <rect x="24" y="10" width="52" height="26" rx="4"/><path d="M34 36h32v122a12 12 0 0 1-12 12h-8a12 12 0 0 1-12-12z"/></g>
-<g fill="none" stroke="#ebe7e1" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M34 62q8 6 0 14M34 86q8 6 0 14M34 110q8 6 0 14M34 134q8 6 0 14"/></g>
-<circle cx="66" cy="23" r="4" fill="#a32020"/></svg>
+<g fill="none" stroke="#d4e4ff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M34 62q8 6 0 14M34 86q8 6 0 14M34 110q8 6 0 14M34 134q8 6 0 14"/></g>
+<circle cx="66" cy="23" r="4" fill="#7cc4ff"/><g fill="none" stroke="#7cc4ff" stroke-opacity=".55" stroke-width="1">
+<path d="M4 90H96M50 9V171" stroke-dasharray="10 4 2 4"/>
+<path d="M10 173H90M10 167v6M90 167v6"/></g>
+<text x="96" y="16" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#7cc4ff" fill-opacity=".85">H-02</text>
+</svg>

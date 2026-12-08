@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><g fill="#18181b" stroke="#ebe7e1" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><g fill="#0f2443" stroke="#d4e4ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
 <rect x="30" y="20" width="140" height="110" rx="12"/><path d="M70 20v-6h60v6"/></g>
-<g fill="none" stroke="#ebe7e1" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M60 46l40 30 40-30M100 76v34"/></g>
-<g fill="#a32020"><circle cx="70" cy="114" r="4"/><circle cx="84" cy="114" r="4"/></g><g fill="#ebe7e1" fill-opacity=".35"><circle cx="98" cy="114" r="4"/><circle cx="112" cy="114" r="4"/></g></svg>
+<g fill="none" stroke="#d4e4ff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M60 46l40 30 40-30M100 76v34"/></g>
+<g fill="#7cc4ff"><circle cx="70" cy="114" r="4"/><circle cx="84" cy="114" r="4"/></g><g fill="#d4e4ff" fill-opacity=".35"><circle cx="98" cy="114" r="4"/><circle cx="112" cy="114" r="4"/></g><g fill="none" stroke="#7cc4ff" stroke-opacity=".55" stroke-width="1">
+<path d="M8 75H192M100 8V142" stroke-dasharray="10 4 2 4"/>
+<path d="M20 144H180M20 140v6M180 140v6"/></g>
+<text x="192" y="14" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" fill="#7cc4ff" fill-opacity=".85">P-01</text>
+</svg>
