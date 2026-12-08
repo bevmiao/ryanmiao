@@ -271,27 +271,40 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .skills{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .skills li{font:400 14px/1 var(--mono);letter-spacing:.06em;padding:11px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 
-/* the rig: pieces sit assembled, then pull apart into an exploded view as you scroll */
-.rig-track{position:relative;height:280vh;margin-top:clamp(40px,8vh,90px)}
-.rig-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.rig-head{position:absolute;top:clamp(40px,9vh,90px);left:0;z-index:2}
-.rig{--p:0;position:relative;isolation:isolate;width:min(100%,980px);aspect-ratio:16/10;margin:clamp(120px,19vh,190px) auto 0;max-height:calc(100vh - 300px);max-width:calc((100vh - 300px) * 1.6)}
-.rig::before{content:"";position:absolute;inset:-9% -5% -19% -5%;z-index:-1;border-radius:14px;border:1px solid rgba(124,196,255,.35);
-  background-color:#0f2443;
+/* the rig: one blueprint sheet; pieces sit assembled, then pull apart as you scroll */
+.rig-track{position:relative;height:190vh;margin-top:clamp(40px,8vh,90px)}
+.rig-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.sheet{--bp:#0f2443;--bl:rgba(124,196,255,.45);position:relative;width:min(100%,1180px,calc((100vh - 120px) * 1.55));aspect-ratio:1.55;border-radius:12px;color:#d4e4ff;
+  background-color:var(--bp);
   background-image:linear-gradient(rgba(124,196,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(124,196,255,.16) 1px,transparent 1px),linear-gradient(rgba(124,196,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,196,255,.07) 1px,transparent 1px);
-  background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:-1px -1px;box-shadow:inset 0 0 80px rgba(0,0,0,.45),0 30px 60px rgba(60,40,20,.25)}
-.tb{position:absolute;right:-5%;bottom:-19%;z-index:5;display:grid;grid-template-columns:auto auto;border-left:1px solid rgba(124,196,255,.5);border-top:1px solid rgba(124,196,255,.5);font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a9cfff;pointer-events:none}
-.tb span{padding:7px 10px;border-right:1px solid rgba(124,196,255,.35);border-bottom:1px solid rgba(124,196,255,.35)}
-.tb .t{grid-column:span 2;font:400 18px/1 var(--display);letter-spacing:.06em;color:#d4e4ff}
+  background-size:80px 80px,80px 80px,16px 16px,16px 16px;background-position:-1px -1px;
+  box-shadow:inset 0 0 90px rgba(0,0,0,.45),0 30px 70px rgba(0,0,0,.35)}
+.sheet::before,.sheet::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--bl)}
+.sheet::before{inset:14px;border-radius:4px}
+.sheet::after{inset:22px;border-color:rgba(124,196,255,.22);border-radius:2px}
+.zones{position:absolute;inset:0;pointer-events:none;font:400 10px/1 var(--mono);color:rgba(169,207,255,.7)}
+.zones span{position:absolute}
+.zones .t{top:4px}.zones .l{left:5px}
+.sheet-head{position:absolute;top:clamp(34px,5%,52px);left:clamp(38px,4%,56px);z-index:3}
+.sheet-head .kick{color:#7cc4ff!important;margin-bottom:8px}
+.sheet-head .kick::before{display:none!important}
+.sheet-head h2{font:400 clamp(40px,5vw,78px)/.9 var(--display);letter-spacing:.02em;color:#fff}
+.rig{--p:0;position:absolute;left:6%;right:6%;top:20%;bottom:20%}
 .part{position:absolute;left:50%;top:50%;width:var(--w);will-change:transform;z-index:var(--z,1)}
 .part img{display:block;width:100%;height:auto}
-.part .ph-part{display:flex;align-items:center;justify-content:center;aspect-ratio:var(--ar,4/3);border:1.5px dashed rgba(212,228,255,.4);border-radius:14px;background:rgba(15,36,67,.85);font:400 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center;padding:8px}
+.part .ph-part{display:flex;align-items:center;justify-content:center;aspect-ratio:var(--ar,4/3);border:1.5px dashed rgba(212,228,255,.4);border-radius:10px;background:rgba(15,36,67,.85);font:400 12px/1.3 var(--mono);color:#a9cfff;text-align:center;padding:6px}
 .part img+.ph-part{display:none}
 .part.extra{opacity:0}
-.tag{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);white-space:nowrap;text-align:center;opacity:calc((var(--p) - .55) * 3);pointer-events:none}
-.tag b{display:block;font:400 13px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7cc4ff}
-.tag span{display:block;margin-top:4px;font-size:15px;color:#e6efff}
-.rig-hint{position:absolute;bottom:clamp(24px,5vh,48px);left:0;font:400 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);opacity:calc(1 - var(--p) * 3)}
+.tag{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);white-space:nowrap;text-align:center;opacity:calc((var(--p) - .55) * 3);pointer-events:none}
+.tag b{display:block;font:400 11.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7cc4ff}
+.tag span{display:block;margin-top:3px;font-size:14px;color:#eef4ff}
+.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:calc(var(--p) * 1.4 - .1)}
+.leaders line{stroke:#7cc4ff;stroke-opacity:.45;stroke-width:1;stroke-dasharray:5 5}
+.leaders circle{fill:#7cc4ff;fill-opacity:.6}
+.tb{position:absolute;right:22px;bottom:22px;z-index:3;display:grid;grid-template-columns:auto auto;border-left:1px solid var(--bl);border-top:1px solid var(--bl);font:400 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a9cfff;pointer-events:none;background:rgba(15,36,67,.85)}
+.tb span{padding:7px 10px;border-right:1px solid rgba(124,196,255,.3);border-bottom:1px solid rgba(124,196,255,.3)}
+.tb .t{grid-column:span 2;font:400 17px/1 var(--display);letter-spacing:.06em;color:#eef4ff}
+.rig-hint{position:absolute;left:clamp(38px,4%,56px);bottom:clamp(30px,5%,46px);font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a9cfff;opacity:calc(1 - var(--p) * 3)}
 
 /* worked with: end-credits style */
 .credits{text-align:center;padding:clamp(40px,8vh,90px) 0 clamp(20px,4vh,40px)}
@@ -361,8 +374,9 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   main{padding:48px 14px 64px}
   #videography,#photography,#about,#contact{padding:0}
   .foot{margin:80px 0 0}
-  .rig{aspect-ratio:3/4}
-  .tb{display:none}
+  .sheet{aspect-ratio:.72;width:min(100%,calc((100vh - 120px) * .72))}
+  .rig{left:4%;right:4%;top:16%;bottom:14%}
+  .tb,.zones{display:none}
   .tag span{font-size:13px}
   .book,.story{grid-template-columns:1fr}
   .credits li{font-size:13vw}
@@ -550,31 +564,35 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
         </div>
       </div>
 
-      <!-- THE RIG: exploded view on scroll.
+      <!-- THE RIG: exploded view on scroll, drawn as one blueprint sheet.
            Each part is a line-art SVG at assets/rig/<name>.svg (swap the src to a transparent .png to use a real photo).
-           data-a = assembled position, data-e = exploded position, both "x y" in % of the rig box from its centre.
-           --w = width of the part (% of the rig box). Edit the <b> / <span> text for the label. -->
+           data-a = assembled position, data-e = exploded position: "x y" in % of the drawing area from its centre.
+           --w = width of the part (% of the drawing area). Edit the <b> / <span> text for the label. -->
       <div class="rig-track">
         <div class="rig-stage">
-          <div class="rig-head">
-            <p class="kick">Gear breakdown</p>
-            <h2 class="sec-h">The Rig</h2>
-          </div>
-          <div class="rig">
-            <div class="part" style="--w:22%;--ar:4/3;--z:1" data-a="2 4" data-e="16 -4"><img src="assets/rig/cage.svg" alt="SmallRig Cage" onerror="this.remove()"><span class="ph-part">SmallRig cage</span><p class="tag"><b>Cage</b><span>SmallRig Cage</span></p></div>
-            <div class="part" style="--w:20%;--ar:4/3;--z:3" data-a="4 2" data-e="-12 -4"><img src="assets/rig/camera.svg" alt="Sony A7 IV" onerror="this.remove()"><span class="ph-part">Sony A7 IV</span><p class="tag"><b>Camera</b><span>Sony A7 IV</span></p></div>
-            <div class="part" style="--w:15%;--ar:1/1;--z:4" data-a="-13 6" data-e="-39 -4"><img src="assets/rig/lens-24-70.svg" alt="24–70mm f/2.8" onerror="this.remove()"><span class="ph-part">24–70mm</span><p class="tag"><b>Lens</b><span>24–70mm f/2.8</span></p></div>
-            <div class="part" style="--w:22%;--ar:3/1;--z:2" data-a="4 -22" data-e="-13 -40"><img src="assets/rig/top-handle.svg" alt="SmallRig Top Handle" onerror="this.remove()"><span class="ph-part">Top handle</span><p class="tag"><b>Top handle</b><span>SmallRig Top Handle</span></p></div>
-            <div class="part" style="--w:17%;--ar:3/1;--z:3" data-a="8 -33" data-e="13 -40"><img src="assets/rig/mic.svg" alt="RØDE VideoMic Pro+" onerror="this.remove()"><span class="ph-part">VideoMic Pro+</span><p class="tag"><b>Audio</b><span>RØDE VideoMic Pro+</span></p></div>
-            <div class="part" style="--w:8%;--ar:1/1.8;--z:2" data-a="20 6" data-e="41 -4"><img src="assets/rig/side-handle.svg" alt="SmallRig Side Handle" onerror="this.remove()"><span class="ph-part">Side handle</span><p class="tag"><b>Side handle</b><span>SmallRig Side Handle</span></p></div>
-            <div class="part" style="--w:15%;--ar:4/3;--z:2" data-a="17 -14" data-e="39 -40"><img src="assets/rig/monitor.svg" alt="Atomos Ninja V" onerror="this.remove()"><span class="ph-part">Ninja V</span><p class="tag"><b>Monitor</b><span>Atomos Ninja V</span></p></div>
-            <div class="part" style="--w:12%;--ar:4/3;--z:2" data-a="26 4" data-e="-39 -40"><img src="assets/rig/battery.svg" alt="SmallRig VB99 Pro V-Mount" onerror="this.remove()"><span class="ph-part">V-mount battery</span><p class="tag"><b>Power</b><span>SmallRig VB99 Pro V-Mount</span></p></div>
-            <div class="part extra" style="--w:11%;--ar:1/1.1;--z:2" data-a="-13 6" data-e="-30 34"><img src="assets/rig/lens-85.svg" alt="85mm f/1.4" onerror="this.remove()"><span class="ph-part">85mm</span><p class="tag"><b>In the bag</b><span>85mm f/1.4</span></p></div>
-            <div class="part extra" style="--w:10%;--ar:1/1;--z:2" data-a="-13 6" data-e="0 34"><img src="assets/rig/lens-10.svg" alt="10mm f/1.8 (APS-C)" onerror="this.remove()"><span class="ph-part">10mm</span><p class="tag"><b>In the bag</b><span>10mm f/1.8 (APS-C)</span></p></div>
-            <div class="part extra" style="--w:14%;--ar:4/3;--z:2" data-a="4 2" data-e="30 34"><img src="assets/rig/dji-mic-2.svg" alt="DJI Mic 2 (wireless)" onerror="this.remove()"><span class="ph-part">DJI Mic 2</span><p class="tag"><b>In the bag</b><span>DJI Mic 2 (wireless)</span></p></div>
+          <div class="sheet">
+            <div class="zones" aria-hidden="true"><span class="t" style="left:8.3%">1</span><span class="t" style="left:25.0%">2</span><span class="t" style="left:41.7%">3</span><span class="t" style="left:58.3%">4</span><span class="t" style="left:75.0%">5</span><span class="t" style="left:91.7%">6</span><span class="l" style="top:12.5%">A</span><span class="l" style="top:37.5%">B</span><span class="l" style="top:62.5%">C</span><span class="l" style="top:87.5%">D</span></div>
+            <div class="sheet-head">
+              <p class="kick">Gear breakdown</p>
+              <h2>The Rig</h2>
+            </div>
+            <div class="rig">
+              <svg class="leaders" aria-hidden="true"></svg>
+              <div class="part" style="--w:10%;--ar:4/3;--z:2" data-a="20 6" data-e="-39 -36"><img src="assets/rig/battery.svg" alt="SmallRig VB99 Pro V-Mount" onerror="this.remove()"><span class="ph-part">V-mount battery</span><p class="tag"><b>Power</b><span>SmallRig VB99 Pro V-Mount</span></p></div>
+              <div class="part" style="--w:19%;--ar:3/1;--z:2" data-a="4 -26" data-e="-13 -36"><img src="assets/rig/top-handle.svg" alt="SmallRig Top Handle" onerror="this.remove()"><span class="ph-part">Top handle</span><p class="tag"><b>Top handle</b><span>SmallRig Top Handle</span></p></div>
+              <div class="part" style="--w:14%;--ar:3/1;--z:3" data-a="7 -40" data-e="13 -36"><img src="assets/rig/mic.svg" alt="RØDE VideoMic Pro+" onerror="this.remove()"><span class="ph-part">VideoMic Pro+</span><p class="tag"><b>Audio</b><span>RØDE VideoMic Pro+</span></p></div>
+              <div class="part" style="--w:11.5%;--ar:4/3;--z:2" data-a="15 -15" data-e="39 -36"><img src="assets/rig/monitor.svg" alt="Atomos Ninja V" onerror="this.remove()"><span class="ph-part">Ninja V</span><p class="tag"><b>Monitor</b><span>Atomos Ninja V</span></p></div>
+              <div class="part" style="--w:9.5%;--ar:1/1;--z:4" data-a="-10 8" data-e="-39 -1"><img src="assets/rig/lens-24-70.svg" alt="24–70mm f/2.8" onerror="this.remove()"><span class="ph-part">24–70mm</span><p class="tag"><b>Lens</b><span>24–70mm f/2.8</span></p></div>
+              <div class="part" style="--w:14%;--ar:4/3;--z:3" data-a="3 4" data-e="-13 -1"><img src="assets/rig/camera.svg" alt="Sony A7 IV" onerror="this.remove()"><span class="ph-part">Sony A7 IV</span><p class="tag"><b>Camera</b><span>Sony A7 IV</span></p></div>
+              <div class="part" style="--w:17%;--ar:4/3;--z:1" data-a="2 6" data-e="13 -1"><img src="assets/rig/cage.svg" alt="SmallRig Cage" onerror="this.remove()"><span class="ph-part">SmallRig cage</span><p class="tag"><b>Cage</b><span>SmallRig Cage</span></p></div>
+              <div class="part" style="--w:5.5%;--ar:1/1.8;--z:2" data-a="14 8" data-e="39 -1"><img src="assets/rig/side-handle.svg" alt="SmallRig Side Handle" onerror="this.remove()"><span class="ph-part">Side handle</span><p class="tag"><b>Side handle</b><span>SmallRig Side Handle</span></p></div>
+              <div class="part extra" style="--w:7.5%;--ar:1/1.1;--z:2" data-a="-10 8" data-e="-26 36"><img src="assets/rig/lens-85.svg" alt="85mm f/1.4" onerror="this.remove()"><span class="ph-part">85mm</span><p class="tag"><b>In the bag</b><span>85mm f/1.4</span></p></div>
+              <div class="part extra" style="--w:6.5%;--ar:1/1;--z:2" data-a="-10 8" data-e="0 36"><img src="assets/rig/lens-10.svg" alt="10mm f/1.8 (APS-C)" onerror="this.remove()"><span class="ph-part">10mm</span><p class="tag"><b>In the bag</b><span>10mm f/1.8 (APS-C)</span></p></div>
+              <div class="part extra" style="--w:10%;--ar:4/3;--z:2" data-a="3 4" data-e="26 36"><img src="assets/rig/dji-mic-2.svg" alt="DJI Mic 2 (wireless)" onerror="this.remove()"><span class="ph-part">DJI Mic 2</span><p class="tag"><b>In the bag</b><span>DJI Mic 2 (wireless)</span></p></div>
+            </div>
             <div class="tb" aria-hidden="true"><span class="t">FLICKSBYMIAO / RIG-01</span><span>Drawn: R. Miao</span><span>Scale: NTS</span><span>Sheet 1 of 1</span><span>Rev. 2026</span></div>
+            <p class="rig-hint">Scroll to take it apart</p>
           </div>
-          <p class="rig-hint">Scroll to take it apart</p>
         </div>
       </div>
 
@@ -967,22 +985,29 @@ Details:</pre>
   /* in-page links that jump to another page (e.g. "Work with me ->") */
   $$('[data-goto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.goto); try { location.hash = a.dataset.goto; } catch (err) {} }));
 
-  /* the rig: exploded view driven by scroll position */
-  const rigTrack = $('.rig-track'), rigBox = $('.rig'), parts = $$('.part');
+  /* the rig: exploded view driven by scroll position (fully apart by ~65% of the track, then holds) */
+  const rigTrack = $('.rig-track'), rigBox = $('.rig'), parts = $$('.part'), leaders = $('.leaders');
   const xy = s => s.split(' ').map(Number);
   parts.forEach(el => { el._a = xy(el.dataset.a); el._e = xy(el.dataset.e); });
+  leaders.innerHTML = parts.map(() => '<line/><circle r="2.5"/>').join('');
+  const lines = $$('line', leaders), dots = $$('circle', leaders);
   let rp = 0;
   (function rigFrame() {
     if ($('#about').classList.contains('on')) {
       const r = rigTrack.getBoundingClientRect(), total = r.height - innerHeight;
-      const target = Math.min(1, Math.max(0, -r.top / (total || 1)));
-      rp += (target - rp) * .12;
+      const target = Math.min(1, Math.max(0, -r.top / ((total || 1) * .65)));
+      rp += (target - rp) * .14;
       const p = rp < .5 ? 4 * rp * rp * rp : 1 - Math.pow(-2 * rp + 2, 3) / 2;   // ease in-out
       const W = rigBox.clientWidth, H = rigBox.clientHeight;
-      parts.forEach(el => {
+      parts.forEach((el, i) => {
+        const ax = el._a[0] / 100 * W, ay = el._a[1] / 100 * H;
         const x = lerp(el._a[0], el._e[0], p) / 100 * W, y = lerp(el._a[1], el._e[1], p) / 100 * H;
         el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
         if (el.classList.contains('extra')) el.style.opacity = Math.min(1, Math.max(0, (p - .25) * 2)).toFixed(3);
+        const L = lines[i], cx = W / 2, cy = H / 2;
+        L.setAttribute('x1', (cx + ax).toFixed(1)); L.setAttribute('y1', (cy + ay).toFixed(1));
+        L.setAttribute('x2', (cx + x).toFixed(1)); L.setAttribute('y2', (cy + y).toFixed(1));
+        dots[i].setAttribute('cx', (cx + ax).toFixed(1)); dots[i].setAttribute('cy', (cy + ay).toFixed(1));
       });
       rigBox.parentNode.style.setProperty('--p', p.toFixed(3));
       rigBox.style.setProperty('--p', p.toFixed(3));
