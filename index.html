@@ -97,8 +97,11 @@ body.on-about{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,
 .sun-mark{position:absolute;right:-14vw;top:calc(min(56vh,520px) + 34vh);width:min(70vw,900px);aspect-ratio:1;pointer-events:none;opacity:.07;z-index:0}
 .sun-mark svg{width:100%;height:100%}
 #about .story,#about .rig-track,#about .credits{position:relative;z-index:1}
-/* blue square markers on the About labels */
-body.on-about .about h3::before,body.on-about #about .kick::before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;vertical-align:0;background:var(--flag-blue);box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+/* icons on the About labels (pin = Based, phone = Contact, briefcase = Worked with) */
+.ic::before{content:"";display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-3px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.ic-pin{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.6'/%3E%3C/svg%3E")}
+.ic-phone{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E")}
+.ic-brief{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='7' width='19' height='13.5' rx='2'/%3E%3Cpath d='M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2.5 13h19'/%3E%3C/svg%3E")}
 body.on-videography{--pg:#000;color:#fff}
 body.locked{overflow:hidden}
 ::selection{background:var(--red);color:#fff}
@@ -551,13 +554,13 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
           </div>
           <p class="journey" aria-label="From Taipei to Pasadena"><span><b>Taipei</b> &nbsp;25.0330&deg; N &nbsp;121.5654&deg; E</span><i></i><span><b>Pasadena</b> &nbsp;34.1478&deg; N &nbsp;118.1445&deg; W</span></p>
           <div class="arow">
-            <div class="blk rv"><h3>Based</h3><p>Los Angeles / Pasadena</p></div>
+            <div class="blk rv"><h3 class="ic ic-pin">Based</h3><p>Los Angeles / Pasadena</p></div>
             <div class="blk bio rv">
               <p>I&rsquo;m a sports photographer and part-time cinematographer. I&rsquo;ve been shooting since 2023 and have loved content creation since the Loganster era.</p>
               <p>Born in the States, raised in Taiwan. When I&rsquo;m not behind one of my many cameras, I&rsquo;m a spontaneous side-quest warrior who loves adventuring, learning new skills, and building computers and setups.</p>
             </div>
             <div class="blk contact rv">
-              <h3>Contact</h3>
+              <h3 class="ic ic-phone">Contact</h3>
               <p>Feel free to message me about work or if you have any questions!</p>
               <a href="https://instagram.com/flicksbymiao" target="_blank" rel="noopener">Instagram @flicksbymiao</a>
               <a href="mailto:contact@flicksbymiao.com">contact@flicksbymiao.com</a>
@@ -617,7 +620,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 
       <!-- WORKED WITH: end-credits style. Add an <li> per client. -->
       <div class="credits sec">
-        <p class="kick">Worked with</p>
+        <p class="kick ic ic-brief">Worked with</p>
         <p class="cw-line" aria-hidden="true"><a class="cw-name" href="#"></a></p>
         <p class="cw-cap" aria-hidden="true"></p>
         <ul class="cw-list">
