@@ -336,6 +336,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .cw-next{margin-top:clamp(26px,5vh,48px);font:400 clamp(40px,5.6vw,92px)/1.04 var(--display);letter-spacing:.02em;color:var(--mute);opacity:.6}
 .cw-next-cap{margin-top:6px;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .cw-next-cap a{text-decoration:underline;text-decoration-color:var(--red-ink);text-underline-offset:.25em}
+.m-only{display:none}
 .cw-cap{min-height:1.4em;margin-top:10px;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:opacity .3s ease}
 
 /* work with me */
@@ -414,7 +415,16 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   .cc-stage{align-items:flex-start;padding:76px 14px 0}
   .cc-title{font-size:22vw}
   .cc-text{max-width:100%}
-  .cc-bar{left:14px;bottom:44px}
+  .cc-bar{display:none}
+  .d-only{display:none}.m-only{display:inline}
+  /* content creation on phones: swipe sideways through the reels */
+  #content .cc-track{height:auto!important}
+  .cc-stage{position:static;height:auto;overflow:visible;display:block}
+  .cc-text{max-width:100%}
+  .cc-cards{position:static;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 19vw 30px;margin:0 -14px;pointer-events:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cc-cards::-webkit-scrollbar{display:none}
+  .reel{position:relative;flex:0 0 62vw;width:62vw;height:auto;aspect-ratio:9/16;transform:none!important;scroll-snap-align:center;will-change:auto}
+  .reel:hover .card,.reel:focus-visible .card{transform:none}
   .side{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
   .gallery,.gcol{gap:10px}
   .ph{border-radius:12px}
@@ -533,7 +543,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
               <span class="ccl">Creation</span>
             </h2>
             <p class="cc-desc ccl">I created a lot of content during senior year, then took a break. I&rsquo;m getting back into it now, so stay tuned! Check out my full page <a href="https://instagram.com/flicksbymiao" target="_blank" rel="noopener"><b>here</b></a>!</p>
-            <p class="cc-hint ccl">scroll to see more</p>
+            <p class="cc-hint ccl"><span class="d-only">scroll</span><span class="m-only">swipe</span> to see more</p>
           </div>
           <div class="cc-cards">
           <button class="reel" data-id="DHAPhgPxAqz" aria-label="Open reel 1"><span class="card"><img src="assets/reels/01.jpg?v=2" alt="" onerror="this.remove()"><em>Reel 01</em></span></button>
@@ -952,7 +962,14 @@ Details:</pre>
   const Z = [3, 5, 6, 4, 2, 1, 7, 8, 9, 10, 11, 12];
   let W, H, cw, ch, gap, x0, M, D, cxDesk, cyP, s0p, cur = 0;
   const lerp = (a, b, t) => a + (b - a) * t, ease = t => 1 - Math.pow(1 - t, 3);
+  const isPhone = () => innerWidth <= 760;
   function ccLayout() {
+    if (isPhone()) {                     // phones: a swipeable row instead of the scroll-driven collage
+      track.style.height = '';
+      reels.forEach(r => { r.style.transform = ''; r.style.removeProperty('--z'); });
+      ctext.style.opacity = ''; ctext.style.transform = ''; ctext.style.pointerEvents = '';
+      return;
+    }
     W = stage.clientWidth; H = stage.clientHeight;
     const phone = W < 760;
     ch = Math.min(H * (phone ? .5 : .58), 560); cw = ch * 9 / 16; gap = cw * .14;
@@ -969,7 +986,7 @@ Details:</pre>
     reels.forEach((r, i) => r.style.setProperty('--z', Z[i]));
   }
   function ccFrame() {
-    if (cc.classList.contains('on') && !cc.classList.contains('leave')) {
+    if (cc.classList.contains('on') && !cc.classList.contains('leave') && !isPhone()) {
       cur += (scrollY - cur) * .14;                                       // eased scroll
       const p = ease(Math.min(1, cur / M)), hx = Math.min(Math.max(cur - M, 0), D);
       const phone = W < 760, cx = phone ? W * .5 : cxDesk, cy = phone ? cyP : H * .5, s0 = phone ? s0p : .74;
