@@ -396,8 +396,16 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   main{padding:48px 14px 64px}
   #videography,#photography,#about,#contact{padding:0}
   .foot{margin:80px 0 0}
-  .sheet-wrap{aspect-ratio:.72;width:min(100%,calc((100vh - 120px) * .72))}
-  .rig{left:4%;right:4%;top:16%;bottom:14%}
+  .sheet-wrap{aspect-ratio:auto;width:100%;height:min(calc(100vh - 100px),780px)}
+  .rig{left:4%;right:4%;top:17%;bottom:8%}
+  .part{width:calc(var(--w) * 1.7)}
+  .sheet-head{top:30px;left:30px}
+  .sheet-head h2{font-size:44px}
+  .tag{white-space:normal;width:30vw;max-width:130px;transform:translate(-50%,6px)}
+  .tag b{font-size:9.5px;letter-spacing:.08em}
+  .tag span{font-size:11.5px;line-height:1.25}
+  .rig-hint{left:30px;bottom:22px;font-size:10.5px}
+  .roll{left:-6px;right:-6px}
   .tb,.zones{display:none}
   .tag span{font-size:13px}
   .book,.story{grid-template-columns:1fr}
@@ -585,7 +593,8 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 
       <!-- THE RIG: exploded view on scroll, drawn as one blueprint sheet.
            Each part is a line-art SVG at assets/rig/<name>.svg (swap the src to a transparent .png to use a real photo).
-           data-a = assembled position, data-e = exploded position: "x y" in % of the drawing area from its centre.
+           data-a = assembled position, data-e = exploded position (desktop), data-m = exploded position (phones):
+           "x y" in % of the drawing area's WIDTH from its centre (both axes, so shapes hold on any screen).
            --w = width of the part (% of the drawing area). Edit the <b> / <span> text for the label. -->
       <div class="rig-track">
         <div class="rig-stage">
@@ -598,17 +607,17 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
             </div>
             <div class="rig">
               <svg class="leaders" aria-hidden="true"></svg>
-              <div class="part" style="--w:10%;--ar:4/3;--z:1" data-a="16 8" data-e="-39 -36"><img src="assets/rig/battery.svg" alt="SmallRig VB99 Pro V-Mount" onerror="this.remove()"><span class="ph-part">V-mount battery</span><p class="tag"><b>Power</b><span>SmallRig VB99 Pro V-Mount</span></p></div>
-              <div class="part" style="--w:19%;--ar:3/1;--z:3" data-a="2 -8.5" data-e="-13 -36"><img src="assets/rig/top-handle.svg" alt="SmallRig Top Handle" onerror="this.remove()"><span class="ph-part">Top handle</span><p class="tag"><b>Top handle</b><span>SmallRig Top Handle</span></p></div>
-              <div class="part" style="--w:14%;--ar:3/1;--z:5" data-a="8.5 -16.7" data-e="13 -36"><img src="assets/rig/mic.svg" alt="RØDE VideoMic Pro+" onerror="this.remove()"><span class="ph-part">VideoMic Pro+</span><p class="tag"><b>Audio</b><span>RØDE VideoMic Pro+</span></p></div>
-              <div class="part" style="--w:11.5%;--ar:4/3;--z:4" data-a="-3 -19.5" data-e="39 -36"><img src="assets/rig/monitor.svg" alt="Atomos Ninja V" onerror="this.remove()"><span class="ph-part">Ninja V</span><p class="tag"><b>Monitor</b><span>Atomos Ninja V</span></p></div>
-              <div class="part flip" style="--w:9.5%;--ar:1/1;--z:4" data-a="-8 6.6" data-e="-39 -1"><img src="assets/rig/lens-24-70.svg" alt="24–70mm f/2.8" onerror="this.remove()"><span class="ph-part">24–70mm</span><p class="tag"><b>Lens</b><span>24–70mm f/2.8</span></p></div>
-              <div class="part" style="--w:14%;--ar:4/3;--z:3" data-a="3 4" data-e="-13 -1"><img src="assets/rig/camera.svg" alt="Sony A7 IV" onerror="this.remove()"><span class="ph-part">Sony A7 IV</span><p class="tag"><b>Camera</b><span>Sony A7 IV</span></p></div>
-              <div class="part" style="--w:17%;--ar:4/3;--z:2" data-a="2 6" data-e="13 -1"><img src="assets/rig/cage.svg" alt="SmallRig Cage" onerror="this.remove()"><span class="ph-part">SmallRig cage</span><p class="tag"><b>Cage</b><span>SmallRig Cage</span></p></div>
-              <div class="part" style="--w:5.5%;--ar:1/1.8;--z:4" data-a="11 14" data-e="39 -1"><img src="assets/rig/side-handle.svg" alt="SmallRig Side Handle" onerror="this.remove()"><span class="ph-part">Side handle</span><p class="tag"><b>Side handle</b><span>SmallRig Side Handle</span></p></div>
-              <div class="part extra flip" style="--w:7.5%;--ar:1/1.1;--z:2" data-a="-8 6.6" data-e="-26 36"><img src="assets/rig/lens-85.svg" alt="85mm f/1.4" onerror="this.remove()"><span class="ph-part">85mm</span><p class="tag"><b>In the bag</b><span>85mm f/1.4</span></p></div>
-              <div class="part extra flip" style="--w:6.5%;--ar:1/1;--z:2" data-a="-8 6.6" data-e="0 36"><img src="assets/rig/lens-10.svg" alt="10mm f/1.8 (APS-C)" onerror="this.remove()"><span class="ph-part">10mm</span><p class="tag"><b>In the bag</b><span>10mm f/1.8 (APS-C)</span></p></div>
-              <div class="part extra" style="--w:10%;--ar:4/3;--z:2" data-a="3 4" data-e="26 36"><img src="assets/rig/dji-mic-2.svg" alt="DJI Mic 2 (wireless)" onerror="this.remove()"><span class="ph-part">DJI Mic 2</span><p class="tag"><b>In the bag</b><span>DJI Mic 2 (wireless)</span></p></div>
+              <div class="part" style="--w:10%;--ar:4/3;--z:1" data-a="16 3.52" data-e="-39 -15.84" data-m="-33 -54"><img src="assets/rig/battery.svg" alt="SmallRig VB99 Pro V-Mount" onerror="this.remove()"><span class="ph-part">V-mount battery</span><p class="tag"><b>Power</b><span>SmallRig VB99 Pro V-Mount</span></p></div>
+              <div class="part" style="--w:19%;--ar:3/1;--z:3" data-a="2 -3.74" data-e="-13 -15.84" data-m="0 -54"><img src="assets/rig/top-handle.svg" alt="SmallRig Top Handle" onerror="this.remove()"><span class="ph-part">Top handle</span><p class="tag"><b>Top handle</b><span>SmallRig Top Handle</span></p></div>
+              <div class="part" style="--w:14%;--ar:3/1;--z:5" data-a="8.5 -7.35" data-e="13 -15.84" data-m="33 -54"><img src="assets/rig/mic.svg" alt="RØDE VideoMic Pro+" onerror="this.remove()"><span class="ph-part">VideoMic Pro+</span><p class="tag"><b>Audio</b><span>RØDE VideoMic Pro+</span></p></div>
+              <div class="part" style="--w:11.5%;--ar:4/3;--z:4" data-a="-3 -8.58" data-e="39 -15.84" data-m="33 -20"><img src="assets/rig/monitor.svg" alt="Atomos Ninja V" onerror="this.remove()"><span class="ph-part">Ninja V</span><p class="tag"><b>Monitor</b><span>Atomos Ninja V</span></p></div>
+              <div class="part flip" style="--w:9.5%;--ar:1/1;--z:4" data-a="-8 2.9" data-e="-39 -0.44" data-m="-33 -20"><img src="assets/rig/lens-24-70.svg" alt="24–70mm f/2.8" onerror="this.remove()"><span class="ph-part">24–70mm</span><p class="tag"><b>Lens</b><span>24–70mm f/2.8</span></p></div>
+              <div class="part" style="--w:14%;--ar:4/3;--z:3" data-a="3 1.76" data-e="-13 -0.44" data-m="0 -20"><img src="assets/rig/camera.svg" alt="Sony A7 IV" onerror="this.remove()"><span class="ph-part">Sony A7 IV</span><p class="tag"><b>Camera</b><span>Sony A7 IV</span></p></div>
+              <div class="part" style="--w:17%;--ar:4/3;--z:2" data-a="2 2.64" data-e="13 -0.44" data-m="0 14"><img src="assets/rig/cage.svg" alt="SmallRig Cage" onerror="this.remove()"><span class="ph-part">SmallRig cage</span><p class="tag"><b>Cage</b><span>SmallRig Cage</span></p></div>
+              <div class="part" style="--w:5.5%;--ar:1/1.8;--z:4" data-a="11 6.16" data-e="39 -0.44" data-m="-33 14"><img src="assets/rig/side-handle.svg" alt="SmallRig Side Handle" onerror="this.remove()"><span class="ph-part">Side handle</span><p class="tag"><b>Side handle</b><span>SmallRig Side Handle</span></p></div>
+              <div class="part extra flip" style="--w:7.5%;--ar:1/1.1;--z:2" data-a="-8 2.9" data-e="-26 15.84" data-m="-20 46"><img src="assets/rig/lens-85.svg" alt="85mm f/1.4" onerror="this.remove()"><span class="ph-part">85mm</span><p class="tag"><b>In the bag</b><span>85mm f/1.4</span></p></div>
+              <div class="part extra flip" style="--w:6.5%;--ar:1/1;--z:2" data-a="-8 2.9" data-e="0 15.84" data-m="20 46"><img src="assets/rig/lens-10.svg" alt="10mm f/1.8 (APS-C)" onerror="this.remove()"><span class="ph-part">10mm</span><p class="tag"><b>In the bag</b><span>10mm f/1.8 (APS-C)</span></p></div>
+              <div class="part extra" style="--w:10%;--ar:4/3;--z:2" data-a="3 1.76" data-e="26 15.84" data-m="33 14"><img src="assets/rig/dji-mic-2.svg" alt="DJI Mic 2 (wireless)" onerror="this.remove()"><span class="ph-part">DJI Mic 2</span><p class="tag"><b>In the bag</b><span>DJI Mic 2 (wireless)</span></p></div>
             </div>
             <div class="tb" aria-hidden="true"><span class="t">FLICKSBYMIAO / RIG-01</span><span>Drawn: R. Miao</span><span>Scale: NTS</span><span>Sheet 1 of 1</span><span>Rev. 2026</span></div>
             <p class="rig-hint">Keep scrolling to take it apart</p>
@@ -1021,7 +1030,7 @@ Details:</pre>
   const rigTrack = $('.rig-track'), rigBox = $('.rig'), parts = $$('.part'), leaders = $('.leaders'), sheetWrap = $('.sheet-wrap');
   const clamp01 = v => Math.min(1, Math.max(0, v)), inout = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const xy = s => s.split(' ').map(Number);
-  parts.forEach(el => { el._a = xy(el.dataset.a); el._e = xy(el.dataset.e); });
+  parts.forEach(el => { el._a = xy(el.dataset.a); el._e = xy(el.dataset.e); el._m = xy(el.dataset.m); });
   leaders.innerHTML = parts.map(() => '<line/><circle r="2.5"/>').join('');
   const lines = $$('line', leaders), dots = $$('circle', leaders);
   let rp = 0;
@@ -1033,10 +1042,11 @@ Details:</pre>
       const u = inout(clamp01(rp / .4));                       // 0 = rolled up, 1 = fully open
       const p = inout(clamp01((rp - .45) / .55));              // 0 = assembled, 1 = exploded
       sheetWrap.style.setProperty('--u', u.toFixed(4));
-      const W = rigBox.clientWidth, H = rigBox.clientHeight;
+      const W = rigBox.clientWidth, H = rigBox.clientHeight, phone = innerWidth <= 760, k = phone ? 1.7 : 1;
       parts.forEach((el, i) => {
-        const ax = el._a[0] / 100 * W, ay = el._a[1] / 100 * H;
-        const x = lerp(el._a[0], el._e[0], p) / 100 * W, y = lerp(el._a[1], el._e[1], p) / 100 * H;
+        const E = phone ? el._m : el._e;
+        const ax = el._a[0] * k / 100 * W, ay = el._a[1] * k / 100 * W;
+        const x = lerp(el._a[0] * k, E[0], p) / 100 * W, y = lerp(el._a[1] * k, E[1], p) / 100 * W;
         el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
         if (el.classList.contains('extra')) el.style.opacity = Math.min(1, Math.max(0, (p - .25) * 2)).toFixed(3);
         const L = lines[i], cx = W / 2, cy = H / 2;
