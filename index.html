@@ -70,7 +70,7 @@ body{--pg:var(--bg);background-color:var(--pg);color:var(--ink);font:16px/1.6 va
 /* per-page themes: Photography = cream (the default above); Content + Work With Me = black;
    About = Taiwan flag (red field, blue canton, white sun); Videography = dark over the video */
 body.on-content,body.on-contact{--pg:#0b0b0c;--ink:#ebe7e1;--mute:#bdb8b2;--line:rgba(235,231,225,.14);--red-ink:#e0574f;--card:#151517;--grey:#1b1b1e}
-body.on-about{--flag-red:#7d0b12;--flag-blue:#12239a;--pg:var(--flag-red);--ink:#fff;--mute:rgba(255,255,255,.84);--line:rgba(255,255,255,.28);--red-ink:#fff;--card:rgba(0,0,0,.18)}
+body.on-about{--flag-red:#7d0b12;--flag-blue:#0d1960;--pg:var(--flag-red);--ink:#fff;--mute:rgba(255,255,255,.84);--line:rgba(255,255,255,.28);--red-ink:#fff;--card:rgba(0,0,0,.18)}
 body.on-about .about .quote{border-left-color:#fff}
 body.on-about ::selection{background:var(--flag-blue)}
 /* the canton: blue panel in the top-left corner with the white sun */
@@ -82,6 +82,23 @@ body.on-about ::selection{background:var(--flag-blue)}
 #about .ahead{position:absolute;top:-30px;left:min(46vw,760px);right:42px;height:min(56vh,520px);display:flex;flex-direction:column;justify-content:center;padding-left:clamp(28px,4vw,72px)}
 #about .ahead .big{font-size:clamp(64px,8.6vw,160px)}
 #about .ahead .quote{max-width:30em}
+/* flag-cloth texture: faint woven hairlines in the red field */
+body.on-about{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 1px,transparent 1px 7px)}
+/* journey line: Taipei -> Pasadena */
+.journey{display:flex;align-items:center;gap:16px;margin:0 0 clamp(36px,6vh,64px);font:400 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.journey b{font-weight:500;color:#fff;letter-spacing:.14em}
+.journey span{white-space:nowrap}
+.journey i{flex:1;min-width:40px;position:relative;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 6px,transparent 6px 12px)}
+.journey i::after{content:"\2708";position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font-size:15px;line-height:1;color:#fff;background:var(--flag-red,#7d0b12);padding:0 8px}
+/* vertical label down the right edge */
+.tw-label{position:absolute;top:calc(min(56vh,520px) + 40px);right:14px;writing-mode:vertical-rl;font:400 13px/1 var(--mono);letter-spacing:.32em;color:rgba(255,255,255,.55);pointer-events:none}
+.tw-label b{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:500;letter-spacing:.4em;color:rgba(255,255,255,.8)}
+/* big faint sun outline as a watermark behind the story */
+.sun-mark{position:absolute;right:-14vw;top:calc(min(56vh,520px) + 34vh);width:min(70vw,900px);aspect-ratio:1;pointer-events:none;opacity:.07;z-index:0}
+.sun-mark svg{width:100%;height:100%}
+#about .story,#about .rig-track,#about .credits{position:relative;z-index:1}
+/* blue square markers on the About labels */
+body.on-about .about h3::before,body.on-about #about .kick::before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;vertical-align:0;background:var(--flag-blue);box-shadow:0 0 0 1px rgba(255,255,255,.55)}
 body.on-videography{--pg:#000;color:#fff}
 body.locked{overflow:hidden}
 ::selection{background:var(--red);color:#fff}
@@ -365,6 +382,9 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   .roc{top:-48px;left:-14px;width:calc(100% + 28px);height:36vh}
   #about .about{padding-top:36vh}
   #about .ahead{position:static;height:auto;padding:0 0 8px}
+  .journey{flex-direction:column;align-items:flex-start;gap:10px}
+  .journey i{width:100%;flex:none}
+  .tw-label{display:none}
   .vf .exp,.vf .loc{display:none}
 }
 @media(hover:none){.focus{display:none}}
@@ -487,6 +507,8 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 
     <!-- ABOUT -->
     <section class="view" id="about">
+      <div class="sun-mark" aria-hidden="true"><svg viewBox="-52 -52 104 104" fill="none" stroke="#fff" stroke-width=".6"><polygon points="0.00,-50.00 -6.73,-25.11 6.73,-25.11"/><polygon points="25.00,-43.30 6.73,-25.11 18.38,-18.38"/><polygon points="43.30,-25.00 18.38,-18.38 25.11,-6.73"/><polygon points="50.00,-0.00 25.11,-6.73 25.11,6.73"/><polygon points="43.30,25.00 25.11,6.73 18.38,18.38"/><polygon points="25.00,43.30 18.38,18.38 6.73,25.11"/><polygon points="0.00,50.00 6.73,25.11 -6.73,25.11"/><polygon points="-25.00,43.30 -6.73,25.11 -18.38,18.38"/><polygon points="-43.30,25.00 -18.38,18.38 -25.11,6.73"/><polygon points="-50.00,0.00 -25.11,6.73 -25.11,-6.73"/><polygon points="-43.30,-25.00 -25.11,-6.73 -18.38,-18.38"/><polygon points="-25.00,-43.30 -18.38,-18.38 -6.73,-25.11"/><circle r="26.4"/><circle r="22.4"/></svg></div>
+      <p class="tw-label" aria-hidden="true"><b>臺灣</b> &middot; TAIWAN &middot; EST. 2023</p>
       <div class="roc" aria-hidden="true"><svg viewBox="-52 -52 104 104"><polygon points="0.00,-50.00 -6.73,-25.11 6.73,-25.11" fill="#fff"/><polygon points="25.00,-43.30 6.73,-25.11 18.38,-18.38" fill="#fff"/><polygon points="43.30,-25.00 18.38,-18.38 25.11,-6.73" fill="#fff"/><polygon points="50.00,-0.00 25.11,-6.73 25.11,6.73" fill="#fff"/><polygon points="43.30,25.00 25.11,6.73 18.38,18.38" fill="#fff"/><polygon points="25.00,43.30 18.38,18.38 6.73,25.11" fill="#fff"/><polygon points="0.00,50.00 6.73,25.11 -6.73,25.11" fill="#fff"/><polygon points="-25.00,43.30 -6.73,25.11 -18.38,18.38" fill="#fff"/><polygon points="-43.30,25.00 -18.38,18.38 -25.11,6.73" fill="#fff"/><polygon points="-50.00,0.00 -25.11,6.73 -25.11,-6.73" fill="#fff"/><polygon points="-43.30,-25.00 -25.11,-6.73 -18.38,-18.38" fill="#fff"/><polygon points="-25.00,-43.30 -18.38,-18.38 -6.73,-25.11" fill="#fff"/><circle r="26.4" fill="#fff"/><circle r="25.2" style="fill:var(--flag-blue,#12239a)"/><circle r="22.4" fill="#fff"/></svg></div>
       <div class="about">
         <div class="atext">
@@ -494,6 +516,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
           <h2 class="big rv">Ryan Miao</h2>
           <p class="quote rv">&ldquo;If you&rsquo;re not scared, then you&rsquo;re not taking a chance. And if you&rsquo;re not taking a chance, then what the hell are you doing anyway?&rdquo; &mdash; Ted Mosby</p>
           </div>
+          <p class="journey" aria-label="From Taipei to Pasadena"><span><b>Taipei</b> &nbsp;25.0330&deg; N &nbsp;121.5654&deg; E</span><i></i><span><b>Pasadena</b> &nbsp;34.1478&deg; N &nbsp;118.1445&deg; W</span></p>
           <div class="arow">
             <div class="blk rv"><h3>Based</h3><p>Los Angeles / Pasadena</p></div>
             <div class="blk bio rv">
