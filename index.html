@@ -70,7 +70,7 @@ body{--pg:var(--bg);background-color:var(--pg);color:var(--ink);font:16px/1.6 va
 /* per-page themes: Photography = cream (the default above); Content + Work With Me = black;
    About = Taiwan flag (red field, blue canton, white sun); Videography = dark over the video */
 body.on-content,body.on-contact{--pg:#0b0b0c;--ink:#ebe7e1;--mute:#bdb8b2;--line:rgba(235,231,225,.14);--red-ink:#e0574f;--card:#151517;--grey:#1b1b1e}
-body.on-about{--flag-red:#b3121c;--flag-blue:#12239a;--pg:var(--flag-red);--ink:#fff;--mute:rgba(255,255,255,.84);--line:rgba(255,255,255,.28);--red-ink:#fff;--card:rgba(0,0,0,.18)}
+body.on-about{--flag-red:#7d0b12;--flag-blue:#12239a;--pg:var(--flag-red);--ink:#fff;--mute:rgba(255,255,255,.84);--line:rgba(255,255,255,.28);--red-ink:#fff;--card:rgba(0,0,0,.18)}
 body.on-about .about .quote{border-left-color:#fff}
 body.on-about ::selection{background:var(--flag-blue)}
 /* the canton: blue panel in the top-left corner with the white sun */
@@ -78,8 +78,10 @@ body.on-about ::selection{background:var(--flag-blue)}
 .roc svg{width:min(48%,58vh * .5);height:auto}
 #about{position:relative}
 #about .about{padding-top:min(56vh,520px);align-items:flex-start;min-height:0}
-#about .about .atext{padding-top:clamp(30px,5vh,60px)}
-#about .cutout{margin-top:clamp(-260px,-22vh,-120px)}
+#about .about .atext{padding-top:clamp(40px,7vh,80px);position:static}
+#about .ahead{position:absolute;top:-30px;left:min(46vw,760px);right:42px;height:min(56vh,520px);display:flex;flex-direction:column;justify-content:center;padding-left:clamp(28px,4vw,72px)}
+#about .ahead .big{font-size:clamp(64px,8.6vw,160px)}
+#about .ahead .quote{max-width:30em}
 body.on-videography{--pg:#000;color:#fff}
 body.locked{overflow:hidden}
 ::selection{background:var(--red);color:#fff}
@@ -362,7 +364,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   .cutout{position:relative;align-self:flex-end;margin-top:28px}
   .roc{top:-48px;left:-14px;width:calc(100% + 28px);height:36vh}
   #about .about{padding-top:36vh}
-  #about .cutout{margin-top:28px}
+  #about .ahead{position:static;height:auto;padding:0 0 8px}
   .vf .exp,.vf .loc{display:none}
 }
 @media(hover:none){.focus{display:none}}
@@ -488,8 +490,10 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
       <div class="roc" aria-hidden="true"><svg viewBox="-52 -52 104 104"><polygon points="0.00,-50.00 -6.73,-25.11 6.73,-25.11" fill="#fff"/><polygon points="25.00,-43.30 6.73,-25.11 18.38,-18.38" fill="#fff"/><polygon points="43.30,-25.00 18.38,-18.38 25.11,-6.73" fill="#fff"/><polygon points="50.00,-0.00 25.11,-6.73 25.11,6.73" fill="#fff"/><polygon points="43.30,25.00 25.11,6.73 18.38,18.38" fill="#fff"/><polygon points="25.00,43.30 18.38,18.38 6.73,25.11" fill="#fff"/><polygon points="0.00,50.00 6.73,25.11 -6.73,25.11" fill="#fff"/><polygon points="-25.00,43.30 -6.73,25.11 -18.38,18.38" fill="#fff"/><polygon points="-43.30,25.00 -18.38,18.38 -25.11,6.73" fill="#fff"/><polygon points="-50.00,0.00 -25.11,6.73 -25.11,-6.73" fill="#fff"/><polygon points="-43.30,-25.00 -25.11,-6.73 -18.38,-18.38" fill="#fff"/><polygon points="-25.00,-43.30 -18.38,-18.38 -6.73,-25.11" fill="#fff"/><circle r="26.4" fill="#fff"/><circle r="25.2" style="fill:var(--flag-blue,#12239a)"/><circle r="22.4" fill="#fff"/></svg></div>
       <div class="about">
         <div class="atext">
+          <div class="ahead">
           <h2 class="big rv">Ryan Miao</h2>
           <p class="quote rv">&ldquo;If you&rsquo;re not scared, then you&rsquo;re not taking a chance. And if you&rsquo;re not taking a chance, then what the hell are you doing anyway?&rdquo; &mdash; Ted Mosby</p>
+          </div>
           <div class="arow">
             <div class="blk rv"><h3>Based</h3><p>Los Angeles / Pasadena</p></div>
             <div class="blk bio rv">
@@ -505,8 +509,6 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
             </div>
           </div>
         </div>
-        <!-- cut-out of the photo with a white paper edge; two-frame stop-motion: regular, then tilted a bit down (change --t1 on .about to adjust the tilt) -->
-        <div class="cutout rv" aria-hidden="true"><img src="assets/about-cutout.webp" alt="" onerror="this.remove()"></div>
       </div>
 
       <!-- STORY: short version shown, full version under "Read more" -->
