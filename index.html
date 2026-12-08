@@ -79,7 +79,7 @@ img{display:block;max-width:100%}
 /* videography: fullscreen video behind everything, with a subtle dark overlay so white text stays readable */
 .vbg,.vshade{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s ease}
 .vbg{object-fit:cover}
-.vshade{background:rgba(0,0,0,.42)}
+.vshade{background:rgba(0,0,0,.38)}
 body.on-videography .vbg,body.on-videography .vshade{opacity:1}
 .vbar{position:fixed;right:26px;top:50%;width:2px;height:33vh;margin-top:-16.5vh;z-index:20;background:rgba(255,255,255,.25);pointer-events:none;opacity:0;transition:opacity .6s ease}
 .vbar i{display:block;width:100%;height:100%;background:#fff;transform-origin:top;transform:scaleY(0)}
@@ -254,8 +254,11 @@ body.entering .view.on .row,body.entering .view.on .ph,body.entering .view.on .a
   </svg>
 </div>
 
-<!-- fullscreen background for the Videography page: put your clip at assets/background.mp4 -->
-<video class="vbg" src="assets/background.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+<!-- fullscreen background for the Videography page: WebM (VP9) first, MP4 fallback. Bump ?v= when the video changes. -->
+<video class="vbg" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+  <source src="assets/background.webm?v=2" type="video/webm">
+  <source src="assets/background.mp4?v=2" type="video/mp4">
+</video>
 <div class="vshade" aria-hidden="true"></div>
 <div class="vbar" aria-hidden="true"><i></i></div>
 
