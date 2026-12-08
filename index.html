@@ -92,6 +92,21 @@ body.on-videography .ambient{opacity:0}
 .ambient .leak{position:absolute;top:-30%;left:-60%;width:45%;height:160%;background:linear-gradient(90deg,rgba(224,87,79,0),rgba(224,87,79,.07) 40%,rgba(255,170,120,.06) 55%,rgba(224,87,79,0));transform:rotate(18deg);filter:blur(30px);animation:leak 19s ease-in-out infinite}
 @keyframes leak{0%,55%{left:-60%;opacity:0}62%{opacity:1}85%{opacity:.8}100%{left:130%;opacity:0}}
 .ambient canvas{position:absolute;inset:0;width:100%;height:100%}
+/* light beams: soft spotlight shafts from the top, swaying slowly */
+.beams{position:absolute;inset:-5%;mix-blend-mode:screen;filter:blur(22px)}
+.beams b{position:absolute;top:-12%;width:var(--bw);height:125%;left:var(--bx);transform-origin:50% 0;transform:rotate(var(--br));
+  background:linear-gradient(180deg,rgba(255,236,225,.10),rgba(255,214,200,.04) 45%,rgba(255,214,200,0) 85%);
+  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:sway var(--bt) ease-in-out infinite alternate}
+.beams b:nth-child(1){--bx:58%;--bw:26vw;--br:22deg;--bt:17s}
+.beams b:nth-child(2){--bx:72%;--bw:18vw;--br:30deg;--bt:23s;opacity:.7}
+.beams b:nth-child(3){--bx:18%;--bw:22vw;--br:-18deg;--bt:29s;opacity:.55;background:linear-gradient(180deg,rgba(224,87,79,.16),rgba(224,87,79,.05) 45%,rgba(224,87,79,0) 85%)}
+@keyframes sway{to{transform:rotate(calc(var(--br) + 5deg)) scaleX(1.12);opacity:.6}}
+/* fog: two layers of haze drifting sideways, thicker near the floor */
+.fog{position:absolute;left:0;bottom:-6%;width:200%;height:75%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045 .009' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='900' height='600' filter='url(%23f)'/%3E%3C/svg%3E") repeat-x 0 100%/900px 600px;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,rgba(0,0,0,.5) 45%,transparent 90%);mask-image:linear-gradient(to top,#000 10%,rgba(0,0,0,.5) 45%,transparent 90%);
+  opacity:.16;animation:fog 95s linear infinite}
+.fog.f2{height:60%;opacity:.11;background-size:1300px 760px;animation-duration:140s;animation-direction:reverse;filter:blur(2px)}
+@keyframes fog{to{transform:translateX(-50%)}}
 
 /* intro: camera viewfinder */
 .intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 45%,#1a0d0d 0%,#0b0b0c 55%,#050505 100%);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;overflow:hidden;transition:opacity .6s var(--ease) .1s,visibility 0s .7s}
@@ -363,7 +378,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   .vf .exp,.vf .loc{display:none}
 }
 @media(hover:none){.focus{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important;animation-delay:0s!important}.grain,.ambient .leak,.ambient canvas{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important;animation-delay:0s!important}.grain,.ambient .leak,.ambient canvas{display:none}.fog,.beams b{animation:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -387,7 +402,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 </div>
 
 <div class="grain" aria-hidden="true"></div>
-<div class="ambient" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><span class="leak"></span><canvas></canvas></div>
+<div class="ambient" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><span class="beams"><b></b><b></b><b></b></span><span class="leak"></span><div class="fog"></div><div class="fog f2"></div><canvas></canvas></div>
 
 <!-- fullscreen background for the Videography page: WebM (VP9) first, MP4 fallback. Bump ?v= when the video changes. -->
 <video class="vbg" autoplay loop muted playsinline preload="auto" aria-hidden="true">
