@@ -175,9 +175,9 @@ body:not(.entering) .site:not(.on) .foot{display:none}
 .side a:hover,.side a:focus-visible{color:var(--ink)}
 .side a::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--out)}
 .side a:hover::after,.side a:focus-visible::after{transform:scaleX(1);transform-origin:left}
-.side a::before{content:"";position:absolute;left:-18px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--red2);transform:scale(0);transition:transform .4s var(--spring)}
+.side a::before{content:">";position:absolute;left:-16px;top:0;font:inherit;color:currentColor;opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .4s var(--out)}
 .side a.active{color:var(--ink)}
-.side a.active::before{transform:scale(1)}
+.side a.active::before{opacity:1;transform:none}
 .side a.active::after{transform:scaleX(0)}
 .name{position:fixed;left:42px;bottom:22px;z-index:10;font:400 30px/1 var(--display);letter-spacing:.04em}
 main{position:relative;z-index:1;padding:30px 0 80px;min-height:100vh}
