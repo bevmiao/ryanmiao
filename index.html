@@ -223,6 +223,19 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .sec-h{font:400 clamp(56px,7.5vw,124px)/.88 var(--display);letter-spacing:.01em}
 .sec-p{font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:var(--mute);max-width:46ch;margin-top:18px}
 
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.story-body p{font-size:clamp(17px,1.4vw,21px);line-height:1.65}
+.story-body p+p,.story-body details p{margin-top:1em}
+.story-body details p{color:var(--mute)}
+.story-body b{font-weight:500;color:#fff}
+.story-body summary{display:inline-flex;align-items:center;gap:8px;margin-top:22px;cursor:var(--cur-p);list-style:none;font:400 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink)}
+.story-body summary::-webkit-details-marker{display:none}
+.story-body summary::after{content:"+";font-size:18px;transition:transform .3s ease}
+.story-body details[open] summary::after{transform:rotate(45deg)}
+.skills{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.skills li{font:400 14px/1 var(--mono);letter-spacing:.06em;padding:11px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+
 /* the rig: pieces sit assembled, then pull apart into an exploded view as you scroll */
 .rig-track{position:relative;height:280vh;margin-top:clamp(40px,8vh,90px)}
 .rig-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -307,7 +320,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   #videography,#photography,#about,#contact{padding:0}
   .rig{aspect-ratio:3/4}
   .tag span{font-size:13px}
-  .book{grid-template-columns:1fr}
+  .book,.story{grid-template-columns:1fr}
   .credits li{font-size:13vw}
   #content{margin:-48px -14px -64px}
   .cc-stage{align-items:flex-start;padding:76px 14px 0}
@@ -452,7 +465,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
             <div class="blk rv"><h3>Based</h3><p>Los Angeles / Pasadena / SGV</p></div>
             <div class="blk bio rv">
               <p>I&rsquo;m a sports photographer and part-time cinematographer. I&rsquo;ve been shooting since 2023 and have loved content creation since the Loganster era.</p>
-              <p>When I&rsquo;m not behind one of my many cameras, you&rsquo;ll find me building computers and setups.</p>
+              <p>Born in the States, raised in Taiwan. When I&rsquo;m not behind one of my many cameras, I&rsquo;m a spontaneous side-quest warrior who loves adventuring, learning new skills, and building computers and setups.</p>
             </div>
             <div class="blk contact rv">
               <h3>Contact</h3>
@@ -467,8 +480,24 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
         <div class="cutout rv" aria-hidden="true"><img src="assets/about-cutout.webp" alt="" onerror="this.remove()"></div>
       </div>
 
+      <!-- STORY: short version shown, full version under "Read more" -->
+      <div class="story sec">
+        <div>
+          <p class="kick">Why cameraman?</p>
+          <h2 class="sec-h">Since I was three apples tall.</h2>
+        </div>
+        <div class="story-body">
+          <p>I&rsquo;ve loved storytelling through cinema since I was three apples tall. My first filmmaking class in high school got me hooked, and photography and the yearbook team sharpened my eye. Senior year, I launched <b>FlicksbyMiao</b>, shooting athletes and teams for schools and colleges. &ldquo;Cameraman&rdquo; has always been my dream, and I got to make it real.</p>
+          <details>
+            <summary>Read more</summary>
+            <p>I have loved storytelling through cinema since I was three apples tall. That passion planted a seed for me in high school, because when I took my first filmmaking course, I was hooked. In the class, I got hands-on experience with cameras, production equipment, and working alongside others who shared the same interest. I went on to study photography and join the yearbook team, where I sharpened my camera skills, learned to edit both photo and video, and gradually developed my eye for visual storytelling.</p>
+            <p>In my senior year, I officially launched FlicksbyMiao and began working with other schools and colleges to photograph and film their athletes and sports teams. That same year, I became my school&rsquo;s go-to photographer and videographer, covering nearly every campus event while documenting my own senior year along the way. &ldquo;Cameraman&rdquo; has always been a lifelong dream of mine, and I was lucky enough to make my dream come true.</p>
+          </details>
+        </div>
+      </div>
+
       <!-- THE RIG: exploded view on scroll.
-           Each part: put a transparent PNG at assets/rig/<name>.png (the dashed placeholder hides once it loads).
+           Each part is a line-art SVG at assets/rig/<name>.svg (swap the src to a transparent .png to use a real photo).
            data-a = assembled position, data-e = exploded position, both "x y" in % of the rig box from its centre.
            --w = width of the part (% of the rig box). Edit the <b> / <span> text for the label. -->
       <div class="rig-track">
@@ -478,17 +507,17 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
             <h2 class="sec-h">The Rig</h2>
           </div>
           <div class="rig">
-            <div class="part" style="--w:22%;--ar:4/3;--z:1" data-a="2 4" data-e="16 -4"><img src="assets/rig/cage.png" alt="SmallRig Cage" onerror="this.remove()"><span class="ph-part">SmallRig cage</span><p class="tag"><b>Cage</b><span>SmallRig Cage</span></p></div>
-            <div class="part" style="--w:20%;--ar:4/3;--z:3" data-a="4 2" data-e="-12 -4"><img src="assets/rig/camera.png" alt="Sony A7 IV" onerror="this.remove()"><span class="ph-part">Sony A7 IV</span><p class="tag"><b>Camera</b><span>Sony A7 IV</span></p></div>
-            <div class="part" style="--w:15%;--ar:1/1;--z:4" data-a="-13 6" data-e="-39 -4"><img src="assets/rig/lens-24-70.png" alt="24–70mm f/2.8" onerror="this.remove()"><span class="ph-part">24–70mm</span><p class="tag"><b>Lens</b><span>24–70mm f/2.8</span></p></div>
-            <div class="part" style="--w:22%;--ar:3/1;--z:2" data-a="4 -22" data-e="-13 -40"><img src="assets/rig/top-handle.png" alt="SmallRig Top Handle" onerror="this.remove()"><span class="ph-part">Top handle</span><p class="tag"><b>Top handle</b><span>SmallRig Top Handle</span></p></div>
-            <div class="part" style="--w:17%;--ar:3/1;--z:3" data-a="8 -33" data-e="13 -40"><img src="assets/rig/mic.png" alt="RØDE VideoMic Pro+" onerror="this.remove()"><span class="ph-part">VideoMic Pro+</span><p class="tag"><b>Audio</b><span>RØDE VideoMic Pro+</span></p></div>
-            <div class="part" style="--w:8%;--ar:1/1.8;--z:2" data-a="20 6" data-e="41 -4"><img src="assets/rig/side-handle.png" alt="SmallRig Side Handle" onerror="this.remove()"><span class="ph-part">Side handle</span><p class="tag"><b>Side handle</b><span>SmallRig Side Handle</span></p></div>
-            <div class="part" style="--w:15%;--ar:4/3;--z:2" data-a="17 -14" data-e="39 -40"><img src="assets/rig/monitor.png" alt="Atomos Ninja V" onerror="this.remove()"><span class="ph-part">Ninja V</span><p class="tag"><b>Monitor</b><span>Atomos Ninja V</span></p></div>
-            <div class="part" style="--w:12%;--ar:4/3;--z:2" data-a="26 4" data-e="-39 -40"><img src="assets/rig/battery.png" alt="SmallRig VB99 Pro V-Mount" onerror="this.remove()"><span class="ph-part">V-mount battery</span><p class="tag"><b>Power</b><span>SmallRig VB99 Pro V-Mount</span></p></div>
-            <div class="part extra" style="--w:11%;--ar:1/1.1;--z:2" data-a="-13 6" data-e="-30 34"><img src="assets/rig/lens-85.png" alt="85mm f/1.4" onerror="this.remove()"><span class="ph-part">85mm</span><p class="tag"><b>In the bag</b><span>85mm f/1.4</span></p></div>
-            <div class="part extra" style="--w:10%;--ar:1/1;--z:2" data-a="-13 6" data-e="0 34"><img src="assets/rig/lens-10.png" alt="10mm f/1.8 (APS-C)" onerror="this.remove()"><span class="ph-part">10mm</span><p class="tag"><b>In the bag</b><span>10mm f/1.8 (APS-C)</span></p></div>
-            <div class="part extra" style="--w:14%;--ar:4/3;--z:2" data-a="4 2" data-e="30 34"><img src="assets/rig/dji-mic-2.png" alt="DJI Mic 2 (wireless)" onerror="this.remove()"><span class="ph-part">DJI Mic 2</span><p class="tag"><b>In the bag</b><span>DJI Mic 2 (wireless)</span></p></div>
+            <div class="part" style="--w:22%;--ar:4/3;--z:1" data-a="2 4" data-e="16 -4"><img src="assets/rig/cage.svg" alt="SmallRig Cage" onerror="this.remove()"><span class="ph-part">SmallRig cage</span><p class="tag"><b>Cage</b><span>SmallRig Cage</span></p></div>
+            <div class="part" style="--w:20%;--ar:4/3;--z:3" data-a="4 2" data-e="-12 -4"><img src="assets/rig/camera.svg" alt="Sony A7 IV" onerror="this.remove()"><span class="ph-part">Sony A7 IV</span><p class="tag"><b>Camera</b><span>Sony A7 IV</span></p></div>
+            <div class="part" style="--w:15%;--ar:1/1;--z:4" data-a="-13 6" data-e="-39 -4"><img src="assets/rig/lens-24-70.svg" alt="24–70mm f/2.8" onerror="this.remove()"><span class="ph-part">24–70mm</span><p class="tag"><b>Lens</b><span>24–70mm f/2.8</span></p></div>
+            <div class="part" style="--w:22%;--ar:3/1;--z:2" data-a="4 -22" data-e="-13 -40"><img src="assets/rig/top-handle.svg" alt="SmallRig Top Handle" onerror="this.remove()"><span class="ph-part">Top handle</span><p class="tag"><b>Top handle</b><span>SmallRig Top Handle</span></p></div>
+            <div class="part" style="--w:17%;--ar:3/1;--z:3" data-a="8 -33" data-e="13 -40"><img src="assets/rig/mic.svg" alt="RØDE VideoMic Pro+" onerror="this.remove()"><span class="ph-part">VideoMic Pro+</span><p class="tag"><b>Audio</b><span>RØDE VideoMic Pro+</span></p></div>
+            <div class="part" style="--w:8%;--ar:1/1.8;--z:2" data-a="20 6" data-e="41 -4"><img src="assets/rig/side-handle.svg" alt="SmallRig Side Handle" onerror="this.remove()"><span class="ph-part">Side handle</span><p class="tag"><b>Side handle</b><span>SmallRig Side Handle</span></p></div>
+            <div class="part" style="--w:15%;--ar:4/3;--z:2" data-a="17 -14" data-e="39 -40"><img src="assets/rig/monitor.svg" alt="Atomos Ninja V" onerror="this.remove()"><span class="ph-part">Ninja V</span><p class="tag"><b>Monitor</b><span>Atomos Ninja V</span></p></div>
+            <div class="part" style="--w:12%;--ar:4/3;--z:2" data-a="26 4" data-e="-39 -40"><img src="assets/rig/battery.svg" alt="SmallRig VB99 Pro V-Mount" onerror="this.remove()"><span class="ph-part">V-mount battery</span><p class="tag"><b>Power</b><span>SmallRig VB99 Pro V-Mount</span></p></div>
+            <div class="part extra" style="--w:11%;--ar:1/1.1;--z:2" data-a="-13 6" data-e="-30 34"><img src="assets/rig/lens-85.svg" alt="85mm f/1.4" onerror="this.remove()"><span class="ph-part">85mm</span><p class="tag"><b>In the bag</b><span>85mm f/1.4</span></p></div>
+            <div class="part extra" style="--w:10%;--ar:1/1;--z:2" data-a="-13 6" data-e="0 34"><img src="assets/rig/lens-10.svg" alt="10mm f/1.8 (APS-C)" onerror="this.remove()"><span class="ph-part">10mm</span><p class="tag"><b>In the bag</b><span>10mm f/1.8 (APS-C)</span></p></div>
+            <div class="part extra" style="--w:14%;--ar:4/3;--z:2" data-a="4 2" data-e="30 34"><img src="assets/rig/dji-mic-2.svg" alt="DJI Mic 2 (wireless)" onerror="this.remove()"><span class="ph-part">DJI Mic 2</span><p class="tag"><b>In the bag</b><span>DJI Mic 2 (wireless)</span></p></div>
           </div>
           <p class="rig-hint">Scroll to take it apart</p>
         </div>
@@ -518,6 +547,9 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
           <article><h3>Portraits</h3><p>Senior and graduation photos, couples, prom and personal portraits.</p></article>
           <article><h3>Social Media</h3><p>Content creation and management: short-form video, edits and posting.</p></article>
         </div>
+        <ul class="skills" aria-label="Skills">
+          <li>Photo &amp; Video Production</li><li>Editing</li><li>Storytelling</li><li>Sports Media (Photo &amp; Video)</li><li>Social Media Management</li>
+        </ul>
 
         <div class="book">
           <div>
