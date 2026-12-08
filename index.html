@@ -324,6 +324,13 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .credits li a:hover{color:var(--red-ink)}
 .credits li small{display:block;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:6px 0 22px}
 .credits li.more{color:var(--mute);opacity:.6}
+/* typed "worked with" line (same typewriter as the intro); the real list stays for search engines + screen readers */
+.cw-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cw-line{min-height:1.05em;font:400 clamp(48px,7vw,120px)/1.05 var(--display);letter-spacing:.02em}
+.cw-name{text-decoration:none}
+.cw-name[href^="http"]:hover,.cw-name[href^="#"]:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.12em}
+.cw-line::after{content:"";display:inline-block;width:.09em;height:.8em;margin-left:.06em;vertical-align:-.02em;background:currentColor;animation:blink 1s steps(1) infinite}
+.cw-cap{min-height:1.4em;margin-top:10px;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:opacity .3s ease}
 
 /* work with me */
 #contact{padding:0 42px 0 clamp(150px,16vw,260px)}
@@ -608,7 +615,9 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
       <!-- WORKED WITH: end-credits style. Add an <li> per client. -->
       <div class="credits sec">
         <p class="kick">Worked with</p>
-        <ul>
+        <p class="cw-line" aria-hidden="true"><a class="cw-name" href="#"></a></p>
+        <p class="cw-cap" aria-hidden="true"></p>
+        <ul class="cw-list">
           <li>Epicenter Church<small>Events &amp; media</small></li>
           <li><a href="https://www.latimes.com/sports/highschool/story/2025-02-08/maranatha-coach-loses-home-to-eaton-fire-then-makes-playoffs" target="_blank" rel="noopener">Los Angeles Times</a><small>Featured</small></li>
           <li class="more">Your team next?<small><a href="#contact" data-goto="contact">Work with me &rarr;</a></small></li>
@@ -1025,6 +1034,35 @@ Details:</pre>
       rigBox.style.setProperty('--p', p.toFixed(3));
     }
     requestAnimationFrame(rigFrame);
+  })();
+
+  /* worked with: type each client like the intro words */
+  (() => {
+    const items = $$('.cw-list li').map(li => {
+      const a = $('a', li), cap = $('small', li);
+      const name = (a && !a.closest('small') ? a.textContent : li.firstChild.textContent).trim();
+      const link = a && !a.closest('small') ? a.href : (cap && $('a', cap) ? '#contact' : '');
+      return { name, cap: cap ? cap.textContent.trim() : '', link };
+    });
+    const el = $('.cw-name'), capEl = $('.cw-cap');
+    if (!items.length) return;
+    let i = 0, c = 0, del = false;
+    el.addEventListener('click', e => { const it = items[i]; if (!it.link) { e.preventDefault(); return; }
+      if (it.link === '#contact') { e.preventDefault(); show('contact'); try { location.hash = 'contact'; } catch (err) {} } });
+    (function type() {
+      const it = items[i];
+      if (!$('#about').classList.contains('on')) return setTimeout(type, 500);
+      c += del ? -1 : 1;
+      el.textContent = it.name.slice(0, c);
+      let d = del ? 35 : 80;
+      if (!del && c === it.name.length) {
+        del = true; d = 2200;
+        capEl.textContent = it.cap; capEl.style.opacity = 1;
+        if (it.link) { el.href = it.link; el.target = it.link.startsWith('http') ? '_blank' : ''; el.rel = 'noopener'; } else el.removeAttribute('href');
+      } else if (del && c === it.name.length - 1) capEl.style.opacity = 0;
+      else if (del && c === 0) { del = false; i = (i + 1) % items.length; d = 400; }
+      setTimeout(type, d);
+    })();
   })();
 
   /* work with me: copy template, DM (copies first, Instagram can't pre-fill), email (pre-filled) */
