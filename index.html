@@ -330,6 +330,9 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .cw-name{text-decoration:none}
 .cw-name[href^="http"]:hover,.cw-name[href^="#"]:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.12em}
 .cw-line::after{content:"";display:inline-block;width:.09em;height:.8em;margin-left:.06em;vertical-align:-.02em;background:currentColor;animation:blink 1s steps(1) infinite}
+.cw-next{margin-top:clamp(26px,5vh,48px);font:400 clamp(40px,5.6vw,92px)/1.04 var(--display);letter-spacing:.02em;color:var(--mute);opacity:.6}
+.cw-next-cap{margin-top:6px;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.cw-next-cap a{text-decoration:underline;text-decoration-color:var(--red-ink);text-underline-offset:.25em}
 .cw-cap{min-height:1.4em;margin-top:10px;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:opacity .3s ease}
 
 /* work with me */
@@ -620,8 +623,10 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
         <ul class="cw-list">
           <li>Epicenter Church<small>Events &amp; media</small></li>
           <li><a href="https://www.latimes.com/sports/highschool/story/2025-02-08/maranatha-coach-loses-home-to-eaton-fire-then-makes-playoffs" target="_blank" rel="noopener">Los Angeles Times</a><small>Featured</small></li>
-          <li class="more">Your team next?<small><a href="#contact" data-goto="contact">Work with me &rarr;</a></small></li>
         </ul>
+        <!-- always shown under the rotating names -->
+        <p class="cw-next">Your team next?</p>
+        <p class="cw-next-cap"><a href="#contact" data-goto="contact">Work with me &rarr;</a></p>
       </div>
     </section>
 
