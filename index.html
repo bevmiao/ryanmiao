@@ -79,6 +79,20 @@ img{display:block;max-width:100%}
 .grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
+/* ambient background: drifting red/grey glows, an occasional light leak, floating dust */
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;transition:opacity 1s ease}
+body.on-videography .ambient{opacity:0}
+.ambient i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.ambient .g1{width:62vmax;height:62vmax;left:-22vmax;top:-26vmax;background:radial-gradient(circle,rgba(127,29,29,.55),rgba(127,29,29,0) 66%);animation:drift1 38s ease-in-out infinite alternate}
+.ambient .g2{width:54vmax;height:54vmax;right:-20vmax;bottom:-24vmax;background:radial-gradient(circle,rgba(163,32,32,.32),rgba(163,32,32,0) 66%);animation:drift2 46s ease-in-out infinite alternate}
+.ambient .g3{width:48vmax;height:48vmax;left:30%;top:28%;background:radial-gradient(circle,rgba(110,110,125,.16),rgba(110,110,125,0) 66%);animation:drift3 57s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(24vw,18vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-26vw,-14vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(-18vw,16vh) scale(1.2)}}
+.ambient .leak{position:absolute;top:-30%;left:-60%;width:45%;height:160%;background:linear-gradient(90deg,rgba(224,87,79,0),rgba(224,87,79,.07) 40%,rgba(255,170,120,.06) 55%,rgba(224,87,79,0));transform:rotate(18deg);filter:blur(30px);animation:leak 19s ease-in-out infinite}
+@keyframes leak{0%,55%{left:-60%;opacity:0}62%{opacity:1}85%{opacity:.8}100%{left:130%;opacity:0}}
+.ambient canvas{position:absolute;inset:0;width:100%;height:100%}
+
 /* intro: camera viewfinder */
 .intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 45%,#1a0d0d 0%,#0b0b0c 55%,#050505 100%);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;overflow:hidden;transition:opacity .6s var(--ease) .1s,visibility 0s .7s}
 .intro h1{font:400 clamp(56px,11vw,168px)/.86 var(--display);letter-spacing:.02em;text-align:center;position:relative}
@@ -349,7 +363,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   .vf .exp,.vf .loc{display:none}
 }
 @media(hover:none){.focus{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important;animation-delay:0s!important}.grain{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important;animation-delay:0s!important}.grain,.ambient .leak,.ambient canvas{display:none}}
 </style>
 </head>
 <body class="locked">
@@ -373,6 +387,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 </div>
 
 <div class="grain" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><span class="leak"></span><canvas></canvas></div>
 
 <!-- fullscreen background for the Videography page: WebM (VP9) first, MP4 fallback. Bump ?v= when the video changes. -->
 <video class="vbg" autoplay loop muted playsinline preload="auto" aria-hidden="true">
@@ -962,6 +977,33 @@ Details:</pre>
   $('#mail').href = 'mailto:contact@flicksbymiao.com?subject=' + encodeURIComponent('Booking inquiry (flicksbymiao.com)') + '&body=' + encodeURIComponent(tpl + '\n');
 
   $('.foot .yr').textContent = new Date().getFullYear();
+
+  /* ambient dust: a few dozen soft specks drifting upward; pauses when the tab is hidden or on Videography */
+  (() => {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const cv = $('.ambient canvas'), cx = cv.getContext('2d');
+    let w, h, dpr, dots = [];
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+      cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, w * h / 26000));
+      dots = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: .6 + Math.random() * 1.8, v: .08 + Math.random() * .25, s: Math.random() * 6.28, a: .08 + Math.random() * .22, red: Math.random() < .3 }));
+    };
+    resize(); addEventListener('resize', resize);
+    (function tick(t) {
+      if (!document.hidden && !body.classList.contains('on-videography')) {
+        cx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.y -= d.v; d.x += Math.sin(t / 3000 + d.s) * .15;
+          if (d.y < -5) { d.y = h + 5; d.x = Math.random() * w; }
+          const tw = .6 + .4 * Math.sin(t / 900 + d.s * 3);
+          cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 6.283);
+          cx.fillStyle = d.red ? `rgba(224,87,79,${d.a * tw})` : `rgba(235,231,225,${d.a * tw})`; cx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    })(0);
+  })();
 
   // deep link / refresh on a page skips the intro (runs last so everything above is initialised)
   if (ids.includes(location.hash.slice(1))) enter(true);
