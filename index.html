@@ -1054,9 +1054,9 @@ Details:</pre>
       if (!$('#about').classList.contains('on')) return setTimeout(type, 500);
       c += del ? -1 : 1;
       el.textContent = it.name.slice(0, c);
-      let d = del ? 35 : 80;
+      let d = del ? 55 : 115;
       if (!del && c === it.name.length) {
-        del = true; d = 2200;
+        del = true; d = 4000;   // each name stays up ~4 seconds
         capEl.textContent = it.cap; capEl.style.opacity = 1;
         if (it.link) { el.href = it.link; el.target = it.link.startsWith('http') ? '_blank' : ''; el.rel = 'noopener'; } else el.removeAttribute('href');
       } else if (del && c === it.name.length - 1) capEl.style.opacity = 0;
