@@ -1,0 +1,13 @@
+// Cloudflare Worker config for the portfolio (static site, no server code).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ryanmiao",
+  "compatibility_date": "2026-12-03",
+  "assets": { "directory": "." },
+  // Keep ryanmiao.ryanbmiao.workers.dev OFF until launch (flicksbymiao.com will be added later).
+  "workers_dev": false,
+  // Per-branch preview URLs (e.g. dev-ryanmiao.ryanbmiao.workers.dev), protected by Cloudflare Access.
+  "preview_urls": true,
+  // Required for `wrangler preview` builds on non-production branches (the dev branch).
+  "previews": {}
+}

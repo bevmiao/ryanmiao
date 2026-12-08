@@ -6,3 +6,6 @@ wrangler.jsonc
 README.md
 photo-inbox
 node_modules
+
+# Private snapshot of the site as it was live before the 2026-12-08 merge
+.live-snapshot-*
