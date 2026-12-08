@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Ryan Miao | flicksbymiao | Sports Photographer &amp; Videographer, Los Angeles</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23a32020'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#f3ece0">
+<meta name="theme-color" content="#0b0b0c">
 <meta name="description" content="flicksbymiao is Ryan Miao, a sports photographer, videographer and content creator based in Los Angeles and Pasadena. Sports media, events, portraits and social media.">
 <link rel="canonical" href="https://flicksbymiao.com/">
 <meta name="author" content="Ryan Miao">
@@ -67,7 +67,19 @@ html{cursor:var(--cur);-webkit-text-size-adjust:100%;overflow-x:hidden}
 html.hide-sb{scrollbar-width:none}
 html.hide-sb::-webkit-scrollbar{display:none}
 body{--pg:var(--bg);background-color:var(--pg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .8s var(--ease),color .8s var(--ease)}
-body.on-about{--pg:var(--bg2)}
+/* per-page themes: Photography = cream (the default above); Content + Work With Me = black;
+   About = Taiwan flag (red field, blue canton, white sun); Videography = dark over the video */
+body.on-content,body.on-contact{--pg:#0b0b0c;--ink:#ebe7e1;--mute:#bdb8b2;--line:rgba(235,231,225,.14);--red-ink:#e0574f;--card:#151517;--grey:#1b1b1e}
+body.on-about{--flag-red:#b3121c;--flag-blue:#12239a;--pg:var(--flag-red);--ink:#fff;--mute:rgba(255,255,255,.84);--line:rgba(255,255,255,.28);--red-ink:#fff;--card:rgba(0,0,0,.18)}
+body.on-about .about .quote{border-left-color:#fff}
+body.on-about ::selection{background:var(--flag-blue)}
+/* the canton: blue panel in the top-left corner with the white sun */
+.roc{position:absolute;top:-30px;left:0;width:min(46vw,760px);height:min(56vh,520px);background:var(--flag-blue,#12239a);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.roc svg{width:min(48%,58vh * .5);height:auto}
+#about{position:relative}
+#about .about{padding-top:min(56vh,520px);align-items:flex-start;min-height:0}
+#about .about .atext{padding-top:clamp(30px,5vh,60px)}
+#about .cutout{margin-top:clamp(-260px,-22vh,-120px)}
 body.on-videography{--pg:#000;color:#fff}
 body.locked{overflow:hidden}
 ::selection{background:var(--red);color:#fff}
@@ -82,14 +94,14 @@ img{display:block;max-width:100%}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
 /* intro: camera viewfinder */
-.intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 45%,#faf5eb 0%,#f3ece0 55%,#e6dccb 100%);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;overflow:hidden;transition:opacity .6s var(--ease) .1s,visibility 0s .7s}
+.intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 45%,#1a0d0d 0%,#0b0b0c 55%,#050505 100%);--ink:#ebe7e1;--mute:#bdb8b2;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;overflow:hidden;transition:opacity .6s var(--ease) .1s,visibility 0s .7s}
 .intro h1{font:400 clamp(56px,11vw,168px)/.86 var(--display);letter-spacing:.02em;text-align:center;position:relative}
 .type{min-height:1.5em;font:400 clamp(14px,1.3vw,17px)/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .type::after{content:"";display:inline-block;width:.6em;height:1em;background:var(--red2);margin-left:4px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 .intro h1,.type{transition:transform .55s var(--out),opacity .35s ease,filter .5s ease}
 @keyframes blink{50%{opacity:0}}
 .vf{position:absolute;inset:clamp(16px,4vw,48px);pointer-events:none;font:400 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-.vf .c{position:absolute;width:clamp(22px,3vw,40px);height:clamp(22px,3vw,40px);border:0 solid rgba(28,26,23,.7)}
+.vf .c{position:absolute;width:clamp(22px,3vw,40px);height:clamp(22px,3vw,40px);border:0 solid rgba(235,231,225,.75)}
 .vf .tl{left:0;top:0;border-left-width:2px;border-top-width:2px}
 .vf .tr{right:0;top:0;border-right-width:2px;border-top-width:2px}
 .vf .bl{left:0;bottom:0;border-left-width:2px;border-bottom-width:2px}
@@ -101,7 +113,7 @@ img{display:block;max-width:100%}
 .vf .exp{left:clamp(30px,4vw,56px);bottom:clamp(10px,1.4vw,18px)}
 .vf .loc{right:clamp(30px,4vw,56px);bottom:clamp(10px,1.4vw,18px)}
 /* focus square that eases after the cursor */
-.focus{position:absolute;left:0;top:0;width:clamp(70px,8vw,110px);aspect-ratio:1;border:1.5px solid rgba(28,26,23,.55);border-radius:3px;opacity:0;pointer-events:none;transition:opacity .5s ease,border-color .3s ease}
+.focus{position:absolute;left:0;top:0;width:clamp(70px,8vw,110px);aspect-ratio:1;border:1.5px solid rgba(235,231,225,.6);border-radius:3px;opacity:0;pointer-events:none;transition:opacity .5s ease,border-color .3s ease}
 .focus.lock{border-color:var(--red2)}
 .hint{position:absolute;bottom:clamp(44px,8vh,84px);left:0;right:0;text-align:center;font:400 13px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:opacity .3s ease}
 .intro.clap .hint,.intro.out .hint{opacity:0}
@@ -204,7 +216,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .cc-bar i{display:block;height:100%;background:var(--red2);transform-origin:left;transform:scaleX(0)}
 
 /* about: text runs across the screen; the cut-out on the right tilts back and forth */
-#about{padding:0 42px 0 clamp(150px,16vw,260px)}
+#about{padding:0 42px 0 clamp(150px,16vw,260px);position:relative}
 .about{--cut:clamp(150px,19vw,300px);--t1:-16deg;display:flex;align-items:center;gap:clamp(24px,8vw,130px);min-height:calc(100vh - 110px)}
 .atext{position:relative;z-index:1;flex:1;min-width:0}
 .about .big{font:400 clamp(72px,10vw,168px)/.84 var(--display);letter-spacing:.01em}
@@ -292,11 +304,11 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .tpl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px}
 .tpl .kick{margin-bottom:12px}
 .tpl pre{font:400 15px/1.75 var(--mono);color:var(--ink);white-space:pre-wrap;user-select:all}
-.tpl .copy{position:absolute;top:14px;right:14px;width:auto;padding:9px 14px;border-radius:999px;font:500 14px/1 var(--sans);background:var(--bg);border:1px solid var(--line)}
+.tpl .copy{position:absolute;top:14px;right:14px;width:auto;padding:9px 14px;border-radius:999px;font:500 14px/1 var(--sans);background:var(--pg);color:var(--ink);border:1px solid var(--line)}
 .tpl .copy:hover{border-color:var(--ink)}
 .foot{margin:clamp(80px,14vh,140px) 42px 0 clamp(150px,16vw,260px);padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 26px;font:400 13px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .foot a{text-decoration:underline;text-decoration-color:var(--red-ink);text-underline-offset:.25em}
-.toast{position:fixed;left:50%;bottom:28px;z-index:120;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);font:500 15px/1.3 var(--sans);padding:13px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(60,40,20,.25);transition:opacity .3s ease,transform .35s var(--spring)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:120;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--pg);font:500 15px/1.3 var(--sans);padding:13px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(60,40,20,.25);transition:opacity .3s ease,transform .35s var(--spring)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* lightbox (photos + video player) */
@@ -348,6 +360,9 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   .about .big{font-size:24vw}
   .arow{grid-template-columns:1fr;gap:28px;margin-top:0;padding-top:36px}
   .cutout{position:relative;align-self:flex-end;margin-top:28px}
+  .roc{top:-48px;left:-14px;width:calc(100% + 28px);height:36vh}
+  #about .about{padding-top:36vh}
+  #about .cutout{margin-top:28px}
   .vf .exp,.vf .loc{display:none}
 }
 @media(hover:none){.focus{display:none}}
@@ -470,6 +485,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 
     <!-- ABOUT -->
     <section class="view" id="about">
+      <div class="roc" aria-hidden="true"><svg viewBox="-52 -52 104 104"><polygon points="0.00,-50.00 -6.73,-25.11 6.73,-25.11" fill="#fff"/><polygon points="25.00,-43.30 6.73,-25.11 18.38,-18.38" fill="#fff"/><polygon points="43.30,-25.00 18.38,-18.38 25.11,-6.73" fill="#fff"/><polygon points="50.00,-0.00 25.11,-6.73 25.11,6.73" fill="#fff"/><polygon points="43.30,25.00 25.11,6.73 18.38,18.38" fill="#fff"/><polygon points="25.00,43.30 18.38,18.38 6.73,25.11" fill="#fff"/><polygon points="0.00,50.00 6.73,25.11 -6.73,25.11" fill="#fff"/><polygon points="-25.00,43.30 -6.73,25.11 -18.38,18.38" fill="#fff"/><polygon points="-43.30,25.00 -18.38,18.38 -25.11,6.73" fill="#fff"/><polygon points="-50.00,0.00 -25.11,6.73 -25.11,-6.73" fill="#fff"/><polygon points="-43.30,-25.00 -25.11,-6.73 -18.38,-18.38" fill="#fff"/><polygon points="-25.00,-43.30 -18.38,-18.38 -6.73,-25.11" fill="#fff"/><circle r="26.4" fill="#fff"/><circle r="25.2" style="fill:var(--flag-blue,#12239a)"/><circle r="22.4" fill="#fff"/></svg></div>
       <div class="about">
         <div class="atext">
           <h2 class="big rv">Ryan Miao</h2>
@@ -643,6 +659,7 @@ Details:</pre>
     body.classList.toggle('on-content', id === 'content');
     body.classList.toggle('on-videography', id === 'videography');
     body.classList.toggle('on-photography', id === 'photography');
+    body.classList.toggle('on-contact', id === 'contact');
     if (id !== 'photography') pbgStop();
     vbgPlay(id === 'videography');
     document.documentElement.classList.toggle('hide-sb', id === 'videography');
