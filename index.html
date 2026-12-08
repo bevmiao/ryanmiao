@@ -272,9 +272,10 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .skills li{font:400 14px/1 var(--mono);letter-spacing:.06em;padding:11px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 
 /* the rig: one blueprint sheet; pieces sit assembled, then pull apart as you scroll */
-.rig-track{position:relative;height:190vh;margin-top:clamp(40px,8vh,90px)}
+.rig-track{position:relative;height:215vh;margin-top:clamp(40px,8vh,90px)}
 .rig-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
-.sheet{--bp:#0f2443;--bl:rgba(124,196,255,.45);position:relative;width:min(100%,1180px,calc((100vh - 120px) * 1.55));aspect-ratio:1.55;border-radius:12px;color:#d4e4ff;
+.sheet-wrap{--u:0;position:relative;width:min(100%,1180px,calc((100vh - 120px) * 1.55));aspect-ratio:1.55}
+.sheet{--bp:#0f2443;--bl:rgba(124,196,255,.45);position:absolute;inset:0;border-radius:12px;color:#d4e4ff;clip-path:inset(0 0 calc((1 - var(--u)) * 100%) 0 round 12px);
   background-color:var(--bp);
   background-image:linear-gradient(rgba(124,196,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(124,196,255,.16) 1px,transparent 1px),linear-gradient(rgba(124,196,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,196,255,.07) 1px,transparent 1px);
   background-size:80px 80px,80px 80px,16px 16px,16px 16px;background-position:-1px -1px;
@@ -304,6 +305,13 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .tb{position:absolute;right:22px;bottom:22px;z-index:3;display:grid;grid-template-columns:auto auto;border-left:1px solid var(--bl);border-top:1px solid var(--bl);font:400 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a9cfff;pointer-events:none;background:rgba(15,36,67,.85)}
 .tb span{padding:7px 10px;border-right:1px solid rgba(124,196,255,.3);border-bottom:1px solid rgba(124,196,255,.3)}
 .tb .t{grid-column:span 2;font:400 17px/1 var(--display);letter-spacing:.06em;color:#eef4ff}
+/* the paper roll: a shaded tube at the unrolled edge, thinner as the paper runs out */
+.roll{--rh:calc(44px - 26px * var(--u));position:absolute;left:-14px;right:-14px;top:calc(var(--u) * 100%);height:var(--rh);transform:translateY(-50%);border-radius:calc(var(--rh) / 2);pointer-events:none;z-index:4;
+  background:linear-gradient(180deg,#06122a 0%,#133063 22%,#3f6db0 46%,#8fb5ea 52%,#3f6db0 58%,#133063 80%,#06122a 100%);
+  box-shadow:0 10px 18px rgba(0,0,0,.45),0 2px 0 rgba(124,196,255,.25) inset;opacity:calc((1 - var(--u)) * 14)}
+.roll::before,.roll::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--rh) * .55);border-radius:50%;background:radial-gradient(ellipse at center,#cfe0ff 0 18%,#6f93c9 22% 40%,#1b3566 44% 100%);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.roll::before{left:-2px}.roll::after{right:-2px}
+.roll span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 calc(var(--rh) * .3)/1 var(--mono);letter-spacing:.3em;color:rgba(212,228,255,.75);white-space:nowrap;opacity:calc(1 - var(--u) * 3)}
 .rig-hint{position:absolute;left:clamp(38px,4%,56px);bottom:clamp(30px,5%,46px);font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a9cfff;opacity:calc(1 - var(--p) * 3)}
 
 /* worked with: end-credits style */
@@ -374,7 +382,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
   main{padding:48px 14px 64px}
   #videography,#photography,#about,#contact{padding:0}
   .foot{margin:80px 0 0}
-  .sheet{aspect-ratio:.72;width:min(100%,calc((100vh - 120px) * .72))}
+  .sheet-wrap{aspect-ratio:.72;width:min(100%,calc((100vh - 120px) * .72))}
   .rig{left:4%;right:4%;top:16%;bottom:14%}
   .tb,.zones{display:none}
   .tag span{font-size:13px}
@@ -570,6 +578,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
            --w = width of the part (% of the drawing area). Edit the <b> / <span> text for the label. -->
       <div class="rig-track">
         <div class="rig-stage">
+          <div class="sheet-wrap">
           <div class="sheet">
             <div class="zones" aria-hidden="true"><span class="t" style="left:8.3%">1</span><span class="t" style="left:25.0%">2</span><span class="t" style="left:41.7%">3</span><span class="t" style="left:58.3%">4</span><span class="t" style="left:75.0%">5</span><span class="t" style="left:91.7%">6</span><span class="l" style="top:12.5%">A</span><span class="l" style="top:37.5%">B</span><span class="l" style="top:62.5%">C</span><span class="l" style="top:87.5%">D</span></div>
             <div class="sheet-head">
@@ -591,7 +600,9 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
               <div class="part extra" style="--w:10%;--ar:4/3;--z:2" data-a="3 4" data-e="26 36"><img src="assets/rig/dji-mic-2.svg" alt="DJI Mic 2 (wireless)" onerror="this.remove()"><span class="ph-part">DJI Mic 2</span><p class="tag"><b>In the bag</b><span>DJI Mic 2 (wireless)</span></p></div>
             </div>
             <div class="tb" aria-hidden="true"><span class="t">FLICKSBYMIAO / RIG-01</span><span>Drawn: R. Miao</span><span>Scale: NTS</span><span>Sheet 1 of 1</span><span>Rev. 2026</span></div>
-            <p class="rig-hint">Scroll to take it apart</p>
+            <p class="rig-hint">Keep scrolling to take it apart</p>
+          </div>
+          <div class="roll" aria-hidden="true"><span>FLICKSBYMIAO &middot; RIG-01</span></div>
           </div>
         </div>
       </div>
@@ -985,8 +996,9 @@ Details:</pre>
   /* in-page links that jump to another page (e.g. "Work with me ->") */
   $$('[data-goto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.goto); try { location.hash = a.dataset.goto; } catch (err) {} }));
 
-  /* the rig: exploded view driven by scroll position (fully apart by ~65% of the track, then holds) */
-  const rigTrack = $('.rig-track'), rigBox = $('.rig'), parts = $$('.part'), leaders = $('.leaders');
+  /* the rig: the sheet unrolls first, then the rig pulls apart; scrolling up reverses both */
+  const rigTrack = $('.rig-track'), rigBox = $('.rig'), parts = $$('.part'), leaders = $('.leaders'), sheetWrap = $('.sheet-wrap');
+  const clamp01 = v => Math.min(1, Math.max(0, v)), inout = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const xy = s => s.split(' ').map(Number);
   parts.forEach(el => { el._a = xy(el.dataset.a); el._e = xy(el.dataset.e); });
   leaders.innerHTML = parts.map(() => '<line/><circle r="2.5"/>').join('');
@@ -995,9 +1007,11 @@ Details:</pre>
   (function rigFrame() {
     if ($('#about').classList.contains('on')) {
       const r = rigTrack.getBoundingClientRect(), total = r.height - innerHeight;
-      const target = Math.min(1, Math.max(0, -r.top / ((total || 1) * .65)));
+      const target = clamp01(-r.top / ((total || 1) * .85));   // whole effect done by 85% of the track, then holds
       rp += (target - rp) * .14;
-      const p = rp < .5 ? 4 * rp * rp * rp : 1 - Math.pow(-2 * rp + 2, 3) / 2;   // ease in-out
+      const u = inout(clamp01(rp / .4));                       // 0 = rolled up, 1 = fully open
+      const p = inout(clamp01((rp - .45) / .55));              // 0 = assembled, 1 = exploded
+      sheetWrap.style.setProperty('--u', u.toFixed(4));
       const W = rigBox.clientWidth, H = rigBox.clientHeight;
       parts.forEach((el, i) => {
         const ax = el._a[0] / 100 * W, ay = el._a[1] / 100 * H;
