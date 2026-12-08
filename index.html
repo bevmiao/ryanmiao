@@ -232,6 +232,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 .part img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 .part .ph-part{display:flex;align-items:center;justify-content:center;aspect-ratio:var(--ar,4/3);border:1.5px dashed rgba(235,231,225,.35);border-radius:14px;background:rgba(27,27,30,.85);font:400 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center;padding:8px}
 .part img+.ph-part{display:none}
+.part.extra{opacity:0}
 .tag{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);white-space:nowrap;text-align:center;opacity:calc((var(--p) - .55) * 3);pointer-events:none}
 .tag b{display:block;font:400 13px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink)}
 .tag span{display:block;margin-top:4px;font-size:15px;color:var(--ink)}
@@ -477,12 +478,15 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
             <h2 class="sec-h">The Rig</h2>
           </div>
           <div class="rig">
-            <div class="part" style="--w:36%;--ar:4/3;--z:1" data-a="2 4" data-e="0 27"><img src="assets/rig/cage.png" alt="" onerror="this.remove()"><span class="ph-part">Cage</span><p class="tag"><b>Cage</b><span>[cage model]</span></p></div>
-            <div class="part" style="--w:30%;--ar:4/3;--z:3" data-a="4 2" data-e="2 0"><img src="assets/rig/camera.png" alt="" onerror="this.remove()"><span class="ph-part">Camera body</span><p class="tag"><b>Camera</b><span>[camera body]</span></p></div>
-            <div class="part" style="--w:20%;--ar:1/1;--z:4" data-a="-16 6" data-e="-38 4"><img src="assets/rig/lens.png" alt="" onerror="this.remove()"><span class="ph-part">Lens</span><p class="tag"><b>Lens</b><span>[lens]</span></p></div>
-            <div class="part" style="--w:30%;--ar:3/1;--z:2" data-a="4 -22" data-e="-4 -40"><img src="assets/rig/handle.png" alt="" onerror="this.remove()"><span class="ph-part">Top handle</span><p class="tag"><b>Top handle</b><span>[handle]</span></p></div>
-            <div class="part" style="--w:20%;--ar:3/1;--z:2" data-a="14 -30" data-e="30 -36"><img src="assets/rig/mic.png" alt="" onerror="this.remove()"><span class="ph-part">Microphone</span><p class="tag"><b>Audio</b><span>[microphone]</span></p></div>
-            <div class="part" style="--w:17%;--ar:4/3;--z:2" data-a="22 -10" data-e="40 6"><img src="assets/rig/monitor.png" alt="" onerror="this.remove()"><span class="ph-part">Monitor</span><p class="tag"><b>Monitor</b><span>[monitor]</span></p></div>
+            <div class="part" style="--w:26%;--ar:4/3;--z:1" data-a="2 4" data-e="4 37"><img src="assets/rig/cage.png" alt="SmallRig Cage" onerror="this.remove()"><span class="ph-part">SmallRig cage</span><p class="tag"><b>Cage</b><span>SmallRig Cage</span></p></div>
+            <div class="part" style="--w:24%;--ar:4/3;--z:3" data-a="4 2" data-e="4 -6"><img src="assets/rig/camera.png" alt="Sony A7 IV" onerror="this.remove()"><span class="ph-part">Sony A7 IV</span><p class="tag"><b>Camera</b><span>Sony A7 IV</span></p></div>
+            <div class="part" style="--w:18%;--ar:1/1;--z:4" data-a="-15 6" data-e="-36 -6"><img src="assets/rig/lens-24-70.png" alt="24–70mm f/2.8" onerror="this.remove()"><span class="ph-part">24–70mm</span><p class="tag"><b>Lens</b><span>24–70mm f/2.8</span></p></div>
+            <div class="part" style="--w:28%;--ar:3/1;--z:2" data-a="4 -22" data-e="-2 -40"><img src="assets/rig/top-handle.png" alt="SmallRig Top Handle" onerror="this.remove()"><span class="ph-part">Top handle</span><p class="tag"><b>Top handle</b><span>SmallRig Top Handle</span></p></div>
+            <div class="part" style="--w:9%;--ar:1/1.8;--z:2" data-a="21 6" data-e="40 -6"><img src="assets/rig/side-handle.png" alt="SmallRig Side Handle" onerror="this.remove()"><span class="ph-part">Side handle</span><p class="tag"><b>Side handle</b><span>SmallRig Side Handle</span></p></div>
+            <div class="part" style="--w:17%;--ar:4/3;--z:2" data-a="18 -14" data-e="36 -40"><img src="assets/rig/monitor.png" alt="Atomos Ninja V" onerror="this.remove()"><span class="ph-part">Ninja V</span><p class="tag"><b>Monitor</b><span>Atomos Ninja V</span></p></div>
+            <div class="part" style="--w:14%;--ar:4/3;--z:2" data-a="28 4" data-e="-38 -40"><img src="assets/rig/battery.png" alt="SmallRig VB99 Pro V-Mount" onerror="this.remove()"><span class="ph-part">V-mount battery</span><p class="tag"><b>Power</b><span>SmallRig VB99 Pro V-Mount</span></p></div>
+            <div class="part extra" style="--w:13%;--ar:1/1.1;--z:2" data-a="-15 6" data-e="-36 34"><img src="assets/rig/lens-85.png" alt="85mm f/1.4" onerror="this.remove()"><span class="ph-part">85mm</span><p class="tag"><b>In the bag</b><span>85mm f/1.4</span></p></div>
+            <div class="part extra" style="--w:11%;--ar:1/1;--z:2" data-a="-15 6" data-e="40 34"><img src="assets/rig/lens-10.png" alt="10mm f/1.8 (APS-C)" onerror="this.remove()"><span class="ph-part">10mm</span><p class="tag"><b>In the bag</b><span>10mm f/1.8 (APS-C)</span></p></div>
           </div>
           <p class="rig-hint">Scroll to take it apart</p>
         </div>
@@ -888,6 +892,7 @@ Details:</pre>
       parts.forEach(el => {
         const x = lerp(el._a[0], el._e[0], p) / 100 * W, y = lerp(el._a[1], el._e[1], p) / 100 * H;
         el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        if (el.classList.contains('extra')) el.style.opacity = Math.min(1, Math.max(0, (p - .25) * 2)).toFixed(3);
       });
       rigBox.parentNode.style.setProperty('--p', p.toFixed(3));
       rigBox.style.setProperty('--p', p.toFixed(3));
