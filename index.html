@@ -389,7 +389,7 @@ button.it:hover,button.it:focus-visible{opacity:1;color:#fff;transform:translate
 
 @media(max-width:760px){
   .side{top:0;left:0;right:0;flex-direction:row;gap:18px;padding:6px 14px;background-color:var(--pg);transition:background-color .8s var(--ease)}
-  .side a::before{display:none}
+  .side a::before{position:static;display:inline-block;margin-right:3px;transform:none}
   .side a.active{color:var(--red-ink)}
   .side a{font-size:13px}
   .name{left:0;right:0;bottom:0;padding:6px 14px;font-size:24px;background-color:var(--pg);transition:background-color .8s var(--ease)}
