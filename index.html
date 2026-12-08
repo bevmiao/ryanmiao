@@ -129,15 +129,15 @@ body.entering .view.on .row,body.entering .view.on .ph,body.entering .view.on .a
 @media(hover:none){.it{opacity:.85;filter:none}}
 
 /* photography: collage (columns are built in JS so photos read left to right) */
-.gallery{display:flex;gap:12px;align-items:flex-start}
-.gcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
-.ph{position:relative;display:block;background:var(--tint)}
-.ph img{display:block;width:100%;height:auto;transition:transform .55s var(--out),box-shadow .55s ease}
-.ph:hover{z-index:2}
-.ph:hover img{transform:scale(1.045);box-shadow:0 14px 40px rgba(0,0,0,.28)}
-/* placeholder tile: shown until a real photo is added (delete these once you have photos) */
-.ph-empty{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;cursor:var(--cur)}
-.ph-empty.tall{aspect-ratio:2/3}
+.gallery{display:flex;gap:16px;align-items:flex-start}
+.gcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+/* Pinterest-style tiles: rounded corners, soft lift and dim on hover */
+.ph{position:relative;display:block;background:var(--tint);border-radius:16px;overflow:hidden;transition:transform .45s var(--spring),box-shadow .45s ease}
+.ph img{display:block;width:100%;height:auto;transition:transform .6s var(--out)}
+.ph::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .35s ease;pointer-events:none}
+.ph:hover{z-index:2;transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.22)}
+.ph:hover img{transform:scale(1.04)}
+.ph:hover::after{background:rgba(0,0,0,.12)}
 
 /* content creation: reels collage that fans out into a horizontal row as you scroll (dark page) */
 #content{padding:0;margin:-30px 0 -80px}
@@ -212,7 +212,8 @@ body.entering .view.on .row,body.entering .view.on .ph,body.entering .view.on .a
   .cc-text{max-width:100%}
   .cc-bar{left:14px;bottom:44px}
   .side{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-  .gallery,.gcol{gap:8px}
+  .gallery,.gcol{gap:10px}
+  .ph{border-radius:12px}
   .about{--cut:min(42vw,180px);display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0}
   .atext{width:100%;min-height:0;padding:12px 0 0}
   .about .big{font-size:15vw}
@@ -547,11 +548,11 @@ body.entering .view.on .row,body.entering .view.on .ph,body.entering .view.on .a
   });
 
 
-  /* photo collage: 3 columns (2 on phones); each photo goes into the shortest column so they read left to right */
+  /* photo collage: 2-5 columns depending on screen width; each photo goes into the shortest column so they read left to right */
   const gal = $('.gallery');
   let cols = 0;
   function layout() {
-    const n = innerWidth <= 760 ? 2 : 3;
+    const n = innerWidth <= 760 ? 2 : innerWidth <= 1100 ? 3 : innerWidth <= 1500 ? 4 : 5;
     if (n === cols) return;
     cols = n;
     const cs = Array.from({ length: n }, () => Object.assign(document.createElement('div'), { className: 'gcol' })), hs = Array(n).fill(0);
