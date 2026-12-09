@@ -356,8 +356,10 @@ body.on-content .foot{display:none}
 .case{display:grid;grid-template-rows:0fr;max-width:1040px;margin:0 auto;transition:grid-template-rows .55s var(--out)}
 .case.on{grid-template-rows:1fr}
 .case-in{overflow:hidden;min-height:0}
-.case article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,56px);margin-top:16px;padding:clamp(22px,3vw,38px);border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;position:relative;animation:fadein .5s ease}
+.case article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(22px,4vw,56px);grid-template-rows:auto auto 1fr;align-items:start;margin-top:16px;padding:clamp(22px,3vw,38px);border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;position:relative;animation:fadein .5s ease}
 .case article.no-shots{grid-template-columns:1fr}
+.case article>:not(.shots):not(.x){grid-column:1}
+.case .shots{grid-column:2;grid-row:1 / span 3}
 .case-k{font:400 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .case h3{margin-top:10px;font:400 clamp(38px,4.2vw,64px)/.92 var(--display);letter-spacing:.02em}
 .case ul{margin-top:18px;padding-left:18px;display:grid;gap:9px;font-size:15.5px;line-height:1.55;color:var(--mute)}
@@ -454,6 +456,7 @@ body.on-content .foot{display:none}
   .logos{grid-template-columns:repeat(2,1fr);gap:10px}
   .logo{height:96px;padding:14px}
   .case article{grid-template-columns:1fr}
+  .case .shots{grid-column:1;grid-row:auto;margin-top:20px}
   .shots{grid-template-columns:repeat(2,1fr);grid-auto-rows:34vw}
   .shots:has(>:only-child){grid-template-columns:1fr;grid-auto-rows:70vw}
   #content{margin:calc(var(--top) * -1) -14px 0}
