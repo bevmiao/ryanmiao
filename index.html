@@ -180,13 +180,14 @@ body.menu-open .name,body.menu-open .burger{color:#ebe7e1!important;text-shadow:
 .side{position:fixed;inset:0;z-index:61;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6vw;padding:110px var(--gut) 34px;background:#0b0b0c;color:#ebe7e1;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .75s var(--out),visibility 0s .75s}
 body.menu-open .side{clip-path:inset(0);visibility:visible;transition:clip-path .75s var(--out)}
 .side ol{list-style:none}
-.side li{overflow:hidden}
-.side a[data-v]{position:relative;display:flex;align-items:baseline;gap:18px;width:max-content;font:400 clamp(52px,8.6vw,136px)/.98 var(--display);letter-spacing:.02em;color:rgba(235,231,225,.42);transform:translateY(105%);transition:color .35s ease,transform .7s var(--out)}
+.side li{overflow:hidden;padding-left:22px}
+.side a[data-v]{position:relative;display:block;max-width:100%;width:max-content;font:400 clamp(52px,8.6vw,136px)/.98 var(--display);letter-spacing:.02em;color:rgba(235,231,225,.42);transform:translateY(105%);transition:color .35s ease,transform .7s var(--out)}
 body.menu-open .side a[data-v]{transform:none;transition-delay:0s,calc(.12s + var(--n) * 60ms)}
-.side a[data-v] small{font:400 13px/1 var(--mono);letter-spacing:.1em;color:#e0574f}
 .side a[data-v]:hover,.side a[data-v]:focus-visible{color:#ebe7e1}
+.side a[data-v]:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.08em}
 .side a.active{color:#ebe7e1}
-.side a.active::after{content:"";width:.28em;height:.28em;margin-left:.1em;align-self:center;border-radius:50%;background:#e0574f}
+.side a.active::before{content:"";position:absolute;left:-22px;top:.14em;bottom:.22em;width:4px;background:#e0574f}
+.side:focus{outline:none}
 .side .peek{position:relative;width:clamp(200px,22vw,340px);aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#151517;opacity:0;transform:translateY(20px);transition:opacity .5s ease .3s,transform .7s var(--out) .3s}
 body.menu-open .side .peek{opacity:1;transform:none}
 .side .peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .45s ease,transform .9s var(--out)}
@@ -434,7 +435,9 @@ body.on-content .foot{display:none}
   .name{left:14px;top:16px;font-size:26px}
   .burger{right:4px;top:4px}
   .side{grid-template-columns:1fr;align-content:start;padding:96px 22px 90px}
-  .side a[data-v]{font-size:15vw;gap:12px}
+  .side a[data-v]{font-size:min(12.5vw,64px);line-height:1.02}
+  .side li{padding-left:14px}
+  .side a.active::before{left:-14px;width:3px}
   .side .peek{display:none}
   .side .mfoot{left:22px;right:22px;bottom:20px}
   main{padding:var(--top) 14px 64px}
@@ -528,13 +531,13 @@ body.on-content .foot{display:none}
   <a class="name" href="#">Ryan Miao</a>
   <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <!-- MENU: full-screen curtain. data-peek = the photo shown while hovering that page's name. -->
-  <nav class="side" id="menu" aria-label="Pages">
+  <nav class="side" id="menu" aria-label="Pages" tabindex="-1">
     <ol>
-      <li><a href="#videography" data-v="videography" data-peek="assets/photos/thumb/dsc06995.jpg" style="--n:0"><small>01</small>Videography</a></li>
-      <li><a href="#photography" data-v="photography" data-peek="assets/photos/thumb/img-3042.jpg" style="--n:1"><small>02</small>Photography</a></li>
-      <li><a href="#content" data-v="content" data-peek="assets/reels/01.jpg?v=2" style="--n:2"><small>03</small>Content Creation</a></li>
-      <li><a href="#about" data-v="about" data-peek="assets/photos/thumb/img-1084.jpg" style="--n:3"><small>04</small>About</a></li>
-      <li><a href="#contact" data-v="contact" data-peek="assets/photos/thumb/rbm02690.jpg" style="--n:4"><small>05</small>Work With Me</a></li>
+      <li><a href="#videography" data-v="videography" data-peek="assets/photos/thumb/dsc06995.jpg" style="--n:0">Videography</a></li>
+      <li><a href="#photography" data-v="photography" data-peek="assets/photos/thumb/img-3042.jpg" style="--n:1">Photography</a></li>
+      <li><a href="#content" data-v="content" data-peek="assets/reels/01.jpg?v=2" style="--n:2">Content Creation</a></li>
+      <li><a href="#about" data-v="about" data-peek="assets/photos/thumb/img-1084.jpg" style="--n:3">About</a></li>
+      <li><a href="#contact" data-v="contact" data-peek="assets/photos/thumb/rbm02690.jpg" style="--n:4">Work With Me</a></li>
     </ol>
     <div class="peek" aria-hidden="true"></div>
     <div class="mfoot">
@@ -859,7 +862,7 @@ Details:</pre>
     body.classList.toggle('locked', open || $('.lb').classList.contains('on'));
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    if (open) { peekOn((links.find(a => a.classList.contains('active')) || links[0]).dataset.v); setTimeout(() => (links.find(a => a.classList.contains('active')) || links[0]).focus({ preventScroll: true }), 80); }
+    if (open) { peekOn((links.find(a => a.classList.contains('active')) || links[0]).dataset.v); setTimeout(() => menu.focus({ preventScroll: true }), 80); }
     else burger.focus({ preventScroll: true });
   }
   burger.addEventListener('click', () => menuSet(!body.classList.contains('menu-open')));
