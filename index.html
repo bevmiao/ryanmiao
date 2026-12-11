@@ -342,18 +342,17 @@ body.on-content .foot{display:none}
 .roll span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 calc(var(--rh) * .3)/1 var(--mono);letter-spacing:.3em;color:rgba(212,228,255,.75);white-space:nowrap;opacity:calc(1 - var(--u) * 3)}
 .rig-hint{position:absolute;left:clamp(38px,4%,56px);bottom:clamp(30px,5%,46px);font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a9cfff;opacity:calc(1 - var(--p) * 3)}
 
-/* trusted by: logo wall; a logo opens its card (title, bullets, photos) underneath */
+/* worked with: company names typed one at a time (same typewriter as the intro); the real list stays for search engines + screen readers.
+   A name with a card opens it underneath (title, bullets, photos) */
 .trust{text-align:center;padding:clamp(40px,8vh,90px) 0 clamp(20px,4vh,40px)}
-.trust .kick{margin-bottom:26px}
-.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:1040px;margin:0 auto}
-.logo{display:flex;align-items:center;justify-content:center;height:120px;padding:18px 22px;border-radius:14px;background:#f6f2ec;box-shadow:0 0 0 0 #fff;transition:transform .45s var(--spring),box-shadow .3s ease,opacity .3s ease}
-.logo img{max-width:100%;max-height:100%;object-fit:contain}
-.logo.word span{font:400 30px/.95 var(--display);letter-spacing:.03em;color:#0b0b0c;text-align:center}
-.logo:hover,.logo:focus-visible{transform:translateY(-5px)}
-.logos.has-open .logo:not(.on){opacity:.55}
-.logos.has-open .logo:not(.on):hover{opacity:.9}
-.logo.on{box-shadow:0 0 0 3px #fff;transform:translateY(-5px)}
-.logo:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.trust .kick{margin-bottom:22px}
+.cw-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cw-line{min-height:1.05em;font:400 clamp(48px,7vw,120px)/1.05 var(--display);letter-spacing:.02em}
+.cw-name{text-decoration:none;cursor:default}
+.cw-name[href]{cursor:pointer}
+.cw-name[href]:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.12em}
+.cw-line::after{content:"";display:inline-block;width:.09em;height:.8em;margin-left:.06em;vertical-align:-.02em;background:currentColor;animation:blink 1s steps(1) infinite}
+.cw-cap{min-height:1.4em;margin-top:10px;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:opacity .3s ease}
 .case{display:grid;grid-template-rows:0fr;max-width:1040px;margin:0 auto;transition:grid-template-rows .55s var(--out)}
 .case.on{grid-template-rows:1fr}
 .case-in{overflow:hidden;min-height:0}
@@ -372,8 +371,6 @@ body.on-content .foot{display:none}
 .shots button{border-radius:10px;overflow:hidden;background:rgba(0,0,0,.2)}
 .shots img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--out)}
 .shots button:hover img{transform:scale(1.05)}
-.trust-also{margin-top:clamp(26px,4vh,40px);font:400 13px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.trust-also a{color:var(--ink);text-decoration:underline;text-underline-offset:.25em}
 .cw-next{margin-top:clamp(26px,5vh,48px);font:400 clamp(40px,5.6vw,92px)/1.04 var(--display);letter-spacing:.02em;color:var(--mute);opacity:.6}
 .cw-next-cap{margin-top:6px;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .cw-next-cap a{text-decoration:underline;text-decoration-color:var(--red-ink);text-underline-offset:.25em}
@@ -456,8 +453,6 @@ body.on-content .foot{display:none}
   .tb,.zones{display:none}
   .tag span{font-size:13px}
   .book,.story{grid-template-columns:1fr}
-  .logos{grid-template-columns:repeat(2,1fr);gap:10px}
-  .logo{height:96px;padding:14px}
   .case article{grid-template-columns:1fr}
   .case .shots{grid-column:1;grid-row:auto;margin-top:20px}
   .shots{grid-template-columns:repeat(2,1fr);grid-auto-rows:34vw}
@@ -707,18 +702,22 @@ body.on-content .foot{display:none}
         </div>
       </div>
 
-      <!-- TRUSTED BY: one logo button per client; its card (title, bullets, photos) is the <article> with the same data-c below.
-           To add one: drop the logo + photos in assets/clients/, copy a button and an article, and give both a new data-c. -->
+      <!-- WORKED WITH: names type out one at a time. Add an <li> per client (<small> = the line under it).
+           data-c links a name to its card: the <article> with the same data-c below (photos go in assets/clients/). -->
       <div class="trust sec">
-        <p class="kick ic ic-brief">Trusted by</p>
-        <div class="logos">
-          <button class="logo" type="button" data-c="rosebowl" aria-expanded="false" aria-controls="case"><img src="assets/clients/rosebowl-logo.webp" alt="Pasadena Tournament of Roses (Rose Bowl)"></button>
-          <button class="logo" type="button" data-c="maranatha" aria-expanded="false" aria-controls="case"><img src="assets/clients/maranatha-logo.webp" alt="Maranatha High School"></button>
-          <button class="logo" type="button" data-c="metro" aria-expanded="false" aria-controls="case"><img src="assets/clients/metro-logo.png" alt="LA Metro"></button>
-          <button class="logo" type="button" data-c="pcc" aria-expanded="false" aria-controls="case"><img src="assets/clients/pcc-logo.png" alt="Pasadena City College"></button>
-          <button class="logo" type="button" data-c="club21" aria-expanded="false" aria-controls="case"><img src="assets/clients/club21-logo.png" alt="Club 21 Learning &amp; Resource Center"></button>
-          <button class="logo word" type="button" data-c="epicenter" aria-expanded="false" aria-controls="case"><span>Epicenter<br>Church</span></button>
-        </div>
+        <p class="kick ic ic-brief">Worked with</p>
+        <p class="cw-line" aria-hidden="true"><a class="cw-name"></a></p>
+        <p class="cw-cap" aria-hidden="true"></p>
+        <ul class="cw-list">
+          <li data-c="rosebowl">Rose Bowl<small>Official Photographer for the Rose Parade</small></li>
+          <li><a href="https://www.latimes.com/sports/highschool/story/2025-02-08/maranatha-coach-loses-home-to-eaton-fire-then-makes-playoffs" target="_blank" rel="noopener">Los Angeles Times</a><small>Featured</small></li>
+          <li data-c="pcc">Pasadena City College<small>Office of Strategic Communications &amp; Marketing</small></li>
+          <li data-c="metro">Metro<small>Photographer</small></li>
+          <li data-c="maranatha">Maranatha High School<small>Media &amp; Editor</small></li>
+          <li>Cathedral Church<small>Photographer</small></li>
+          <li data-c="epicenter">Epicenter Church<small>Events &amp; media</small></li>
+          <li data-c="club21">Club21<small>Cinematographer &amp; Editor</small></li>
+        </ul>
         <div class="case" id="case" role="region" aria-live="polite"><div class="case-in"></div></div>
         <div class="cases" hidden>
           <article data-c="rosebowl">
@@ -758,7 +757,6 @@ body.on-content .foot{display:none}
             <div class="shots"></div>
           </article>
         </div>
-        <p class="trust-also">Also featured in the <a href="https://www.latimes.com/sports/highschool/story/2025-02-08/maranatha-coach-loses-home-to-eaton-fire-then-makes-playoffs" target="_blank" rel="noopener">Los Angeles Times</a> &middot; photographer for Cathedral Church</p>
         <p class="cw-next">Your team next?</p>
         <p class="cw-next-cap"><a href="#contact" data-goto="contact">Work with me &rarr;</a></p>
       </div>
@@ -1217,21 +1215,24 @@ Details:</pre>
     requestAnimationFrame(rigFrame);
   })();
 
-  /* trusted by: a logo opens its card underneath; photos open in the viewer */
+  /* worked with: type each client like the intro words; clicking a name opens its card underneath */
   (() => {
-    const logos = $$('.logo'), wall = $('.logos'), panel = $('#case'), inner = $('.case-in');
+    const items = $$('.cw-list li').map(li => {
+      const a = $(':scope > a', li), cap = $('small', li);
+      return { name: (a ? a.textContent : li.firstChild.textContent).trim(), cap: cap ? cap.textContent.trim() : '', link: a ? a.href : '', c: li.dataset.c || '' };
+    });
+    const el = $('.cw-name'), capEl = $('.cw-cap'), panel = $('#case'), inner = $('.case-in');
+    if (!items.length) return;
     let open = '';
     function setCase(c) {
       open = open === c ? '' : c;
-      logos.forEach(l => { const on = l.dataset.c === open; l.classList.toggle('on', on); l.setAttribute('aria-expanded', on); });
-      wall.classList.toggle('has-open', !!open);
       if (!open) { panel.classList.remove('on'); return; }
       const art = $(`.cases article[data-c="${open}"]`).cloneNode(true);
       const shots = $$('.shots button', art);
       art.classList.toggle('no-shots', !shots.length);
       if (!shots.length) $('.shots', art).remove();
       const x = Object.assign(document.createElement('button'), { className: 'x', type: 'button', textContent: '\u00d7' });
-      x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => { const l = logos.find(l => l.dataset.c === open); setCase(open); l && l.focus(); });
+      x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => setCase(open));
       art.append(x);
       shots.forEach(b => b.addEventListener('click', () => { const im = $('img', b), n = new Image(); n.src = im.src; n.alt = im.alt; openLb(n, false); }));
       inner.replaceChildren(art);
@@ -1239,7 +1240,24 @@ Details:</pre>
       const r = panel.getBoundingClientRect();
       if (r.top > innerHeight * .55) scrollBy({ top: r.top - innerHeight * .3, behavior: 'smooth' });
     }
-    logos.forEach(l => l.addEventListener('click', () => setCase(l.dataset.c)));
+    let i = 0, c = 0, del = false;
+    el.addEventListener('click', e => { const it = items[i]; if (it.c) { e.preventDefault(); setCase(it.c); } else if (!it.link) e.preventDefault(); });
+    (function type() {
+      const it = items[i];
+      if (!$('#about').classList.contains('on')) return setTimeout(type, 500);
+      c += del ? -1 : 1;
+      el.textContent = it.name.slice(0, c);
+      let d = del ? 55 : 115;
+      if (!del && c === it.name.length) {
+        del = true; d = 4000;   // each name stays up ~4 seconds
+        capEl.textContent = it.cap; capEl.style.opacity = 1;
+        if (it.c) { el.href = '#case'; el.removeAttribute('target'); }
+        else if (it.link) { el.href = it.link; el.target = '_blank'; el.rel = 'noopener'; }
+        else el.removeAttribute('href');
+      } else if (del && c === it.name.length - 1) { capEl.style.opacity = 0; el.removeAttribute('href'); }
+      else if (del && c === 0) { del = false; i = (i + 1) % items.length; d = 400; }
+      setTimeout(type, d);
+    })();
   })();
 
   /* work with me: copy template, DM (copies first, Instagram can't pre-fill), email (pre-filled) */
